@@ -216,6 +216,62 @@
     .stats{margin-top:0}.day,.card{break-inside:avoid;box-shadow:none}.reveal{opacity:1;transform:none}
     body.planA .onlyB,body.planB .onlyA{display:none}
   }
+
+  /* ---------- FEITO / ESCOLHAS / NOTAS ---------- */
+  .hint{font-size:13.5px;color:var(--muted);margin:-12px 0 22px}
+  ol.tl li .dk{position:absolute;left:83px;top:9px;width:28px;height:28px;border-radius:50%;border:0;background:transparent;cursor:pointer;z-index:2;padding:0;color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center}
+  ol.tl li .dk:hover{background:rgba(31,42,46,.06)}
+  ol.tl li.done:after{width:16px;height:16px;left:89px;top:15px;background:var(--leaf);border-color:var(--leaf)}
+  ol.tl li.done .dk:before{content:"✓"}
+  ol.tl li.done .tx,ol.tl li.done .h{opacity:.5}
+  .day-foot{border-top:1px dashed var(--line);margin:0 24px;padding:14px 0 20px;display:grid;gap:12px}
+  .choice{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .choice .cl{font-size:13px;font-weight:600;color:var(--ink-2)}
+  .chips{display:inline-flex;gap:6px;flex-wrap:wrap}
+  .ch{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font:500 13.5px var(--sans);cursor:pointer;color:var(--ink-2);transition:all .15s}
+  .ch:hover{border-color:var(--ink-2)}
+  .ch.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  .note{width:100%;resize:vertical;min-height:46px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:14.5px/1.5 var(--sans);background:#fff;color:var(--ink)}
+  .note:focus,.gform input:focus,.gform select:focus,.names input:focus{outline:3px solid var(--sea-soft);border-color:var(--sea)}
+  @media (max-width:560px){ ol.tl li .dk{left:57px} ol.tl li.done:after{left:63px} .day-foot{margin:0 18px} }
+
+  .names{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .names label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+  .names i{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+  .names input{width:130px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font:500 14px var(--sans);background:#fff;color:var(--ink)}
+
+  /* ---------- GASTOS ---------- */
+  .gform{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:8px}
+  .gform input,.gform select{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:14.5px var(--sans);background:#fff;color:var(--ink);min-width:0}
+  .gform button{border:0;border-radius:12px;background:var(--sea);color:#fff;font:600 14.5px var(--sans);padding:10px 18px;cursor:pointer}
+  .gform button:hover{background:var(--sea-2)}
+  @media (max-width:640px){ .gform{grid-template-columns:1fr 1fr} #gdesc,.gform button{grid-column:1/-1} }
+  .gsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:18px 0 4px}
+  .gsum .box{background:var(--bg);border-radius:14px;padding:12px 14px}
+  .gsum .v{font-family:var(--serif);font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+  .gsum .l{font-size:12.5px;color:var(--muted)}
+  .gbar{height:10px;border-radius:999px;background:var(--line-2);overflow:hidden;margin:14px 0 4px}
+  .gbar div{height:100%;width:0;background:linear-gradient(90deg,var(--sea),var(--sea-2));border-radius:999px;transition:width .3s}
+  .gbar.over div{background:var(--coral)}
+  .gmeta{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+  .acerto{font-size:14px;color:var(--ink-2);margin:12px 0 0;padding:10px 14px;background:var(--gold-soft);border-radius:12px}
+  .gday{margin-top:18px}
+  .gday h4{display:flex;justify-content:space-between;font:600 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0;padding-bottom:6px;border-bottom:1px solid var(--line-2)}
+  .grow{display:grid;grid-template-columns:1fr auto auto auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line-2);font-size:14.5px}
+  .grow .q{font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--line-2);color:var(--ink-2);white-space:nowrap}
+  .grow .q.a{background:var(--sea-soft);color:var(--sea)}
+  .grow .q.b{background:var(--coral-soft);color:#a8501f}
+  .grow .val{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+  .grow .del{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:13px;width:28px;height:28px;border-radius:50%}
+  .grow .del:hover{background:var(--coral-soft);color:var(--coral)}
+  .gempty{font-size:14px;color:var(--muted);text-align:center;padding:20px 0 4px}
+
+  /* ---------- SYNC ---------- */
+  .sync{position:fixed;right:16px;bottom:16px;z-index:30;font:600 12.5px var(--sans);padding:8px 14px;border-radius:999px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);color:var(--ink-2)}
+  .sync.ok{color:var(--leaf)}
+  .sync.warn{color:#a8501f;background:var(--coral-soft);border-color:transparent}
+  .sync.busy{color:var(--muted)}
+  @media print{ .sync,.dk,.gform,.del,.hint{display:none} }
 </style>
 </head>
 <body class="planA">
@@ -245,7 +301,7 @@
 </div>
 
 <nav class="days" id="nav"><div class="wrap">
-  <a href="#base">Base</a><a href="#d7">Seg 7</a><a href="#d8">Ter 8</a><a href="#d9">Qua 9</a><a href="#d10">Qui 10</a><a href="#d11">Sex 11</a><a href="#d12">Sáb 12</a><a href="#d13">Dom 13</a><a href="#d14">Seg 14</a><a href="#grana">Orçamento</a><a href="#match">Match</a><a href="#todo">Pendências</a>
+  <a href="#base">Base</a><a href="#d7">Seg 7</a><a href="#d8">Ter 8</a><a href="#d9">Qua 9</a><a href="#d10">Qui 10</a><a href="#d11">Sex 11</a><a href="#d12">Sáb 12</a><a href="#d13">Dom 13</a><a href="#d14">Seg 14</a><a href="#grana">Orçamento</a><a href="#match">Match</a><a href="#todo">Pendências</a><a href="#gastos">Gastos</a>
 </div></nav>
 
 <main class="wrap">
@@ -317,6 +373,8 @@
     <button id="bA" class="on" onclick="setPlan('A')">Plano A<small>sempre no hotel</small></button>
     <button id="bB" onclick="setPlan('B')">Plano B<small>1 noite em Caraíva</small></button>
   </div>
+
+  <p class="hint">Toque na bolinha de cada horário para marcar como feito. Em cada dia dá pra escolher as opções e escrever notas.</p>
 
   <!-- 7 -->
   <article class="day c-sea reveal" id="d7">
@@ -529,11 +587,11 @@
   <div class="sec-head reveal">
     <div class="eyebrow">Pra decidir juntos</div>
     <h2>Match do casal 💞</h2>
-    <p>Cada um toca na própria bolinha nas experiências que mais quer. O que os dois marcarem vira <b>match</b> e é prioridade. Fica salvo neste navegador.</p>
+    <p>Escrevam o nome de cada um. Depois, cada um toca no próprio coração nas experiências que mais quer. O que os dois marcarem vira <b>match</b> e é prioridade. Fica salvo automaticamente.</p>
   </div>
   <div class="card reveal">
     <div class="match-top">
-      <div class="legend"><span><i style="background:var(--sea)"></i>Eu</span><span><i style="background:var(--coral)"></i>Você</span></div>
+      <div class="names"><label><i style="background:var(--sea)"></i><input id="na" placeholder="Pessoa 1" maxlength="20" aria-label="Nome da pessoa 1"></label><label><i style="background:var(--coral)"></i><input id="nb" placeholder="Pessoa 2" maxlength="20" aria-label="Nome da pessoa 2"></label></div>
       <div class="score"><span id="mcount">0</span> matches</div>
     </div>
     <div class="mgrid" id="mgrid"></div>
@@ -549,6 +607,34 @@
   <div class="card reveal">
     <div class="progress"><div class="track"><div class="fill" id="pfill"></div></div><div class="pct" id="ppct">0%</div></div>
     <div class="todo" id="todoList"></div>
+  </div>
+</section>
+
+<!-- GASTOS -->
+<section id="gastos">
+  <div class="sec-head reveal">
+    <div class="eyebrow">Durante a viagem</div>
+    <h2>Gastos</h2>
+    <p>Anotem cada gasto na hora. O total aparece comparado com os R$ 3.000, e a página calcula quem deve quanto pra dividir meio a meio.</p>
+  </div>
+  <div class="card reveal">
+    <form id="gform" class="gform" autocomplete="off">
+      <input id="gdesc" placeholder="O quê? (ex: escuna Recife de Fora)" maxlength="120" required>
+      <input id="gval" inputmode="decimal" placeholder="R$ 0,00" required>
+      <select id="gdia" aria-label="Dia"></select>
+      <select id="gquem" aria-label="Quem pagou"></select>
+      <button type="submit">Adicionar</button>
+    </form>
+    <div class="gsum">
+      <div class="box"><div class="v" id="gtot">R$ 0</div><div class="l">total gasto</div></div>
+      <div class="box"><div class="v" id="gsob">R$ 3.000</div><div class="l">sobra do orçamento</div></div>
+      <div class="box"><div class="v" id="gna">R$ 0</div><div class="l" id="gla">pagou</div></div>
+      <div class="box"><div class="v" id="gnb">R$ 0</div><div class="l" id="glb">pagou</div></div>
+    </div>
+    <div class="gbar" id="gbar"><div></div></div>
+    <div class="gmeta"><span id="gpct">0% do orçamento</span><span>R$ 3.000</span></div>
+    <div class="acerto" id="gacerto" hidden></div>
+    <div id="glist"></div>
   </div>
 </section>
 
@@ -584,115 +670,305 @@
 </footer>
 </main>
 
+<div class="sync busy" id="sync" role="status">…</div>
+
 <script>
-  /* plano A/B */
-  function setPlan(p){
-    document.body.className = 'plan' + p;
-    document.getElementById('bA').classList.toggle('on', p==='A');
-    document.getElementById('bB').classList.toggle('on', p==='B');
-    try{ localStorage.setItem('ps_plan', p); }catch(e){}
-  }
-  try{ var sp = localStorage.getItem('ps_plan'); if(sp) setPlan(sp); }catch(e){}
+/* ===================== CONFIGURAÇÃO ===================== */
+/* Para sincronizar entre os celulares, cole aqui a URL do Firebase Realtime Database
+   (ex.: https://meu-projeto-default-rtdb.firebaseio.com). Vazio = salva só no aparelho. */
+var DB_URL = '';
+var ROOT = 'viagem-ps-k7q2m9x4';
+var LS = 'ps_state_v3';
+var DIAS = [['pre','Antes da viagem'],['d7','Seg 7'],['d8','Ter 8'],['d9','Qua 9'],['d10','Qui 10'],['d11','Sex 11'],['d12','Sáb 12'],['d13','Dom 13'],['d14','Seg 14']];
+var ORC = 3000;
 
-  /* contagem regressiva */
-  (function(){
-    var trip = new Date(2026,11,7), end = new Date(2026,11,14,23,59), now = new Date();
-    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    var d = Math.round((trip - today)/86400000), el = document.getElementById('cd');
-    if(d > 1) el.textContent = 'Faltam ' + d + ' dias';
-    else if(d === 1) el.textContent = 'É amanhã!';
-    else if(d === 0) el.textContent = 'É hoje! Boa viagem';
-    else if(now <= end) el.textContent = 'Dia ' + (1 - d) + ' de 8, aproveitem';
-    else el.textContent = 'Foi incrível ♥';
-  })();
+/* ===================== ESTADO ===================== */
+var S = {}, pending = {};
+try{ S = JSON.parse(localStorage.getItem(LS)) || {}; }catch(e){}
+try{ pending = JSON.parse(localStorage.getItem(LS+'_pend')) || {}; }catch(e){}
+function getIn(o,p){ for(var i=0;i<p.length;i++){ if(o==null) return undefined; o=o[p[i]]; } return o; }
+function setIn(o,p,v){
+  for(var i=0;i<p.length-1;i++){ if(typeof o[p[i]]!=='object'||o[p[i]]===null) o[p[i]]={}; o=o[p[i]]; }
+  if(v===null||v===undefined) delete o[p[p.length-1]]; else o[p[p.length-1]]=v;
+}
+function persist(){ try{ localStorage.setItem(LS,JSON.stringify(S)); localStorage.setItem(LS+'_pend',JSON.stringify(pending)); }catch(e){} }
+function set(path,v){ if(v===false||v==='') v=null; setIn(S,path.split('/'),v); persist(); renderAll(); remotePut(path,v); }
+function nm(w){ return getIn(S,['names',w]) || (w==='a'?'Pessoa 1':'Pessoa 2'); }
+function brl(v){ return (v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}); }
 
-  /* estado salvo */
-  var KEY = 'ps_state_v2';
-  var state = {}; try{ state = JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){}
-  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
-
-  /* match */
-  var matchItems = [
-    ['🤿','Piscinas naturais do Recife de Fora'],['🏖️','Beach club em Pitinga'],['🎨','Beco das Cores e Mucugê'],
-    ['🍣','Sushi no Takeshi'],['🌅','Pôr do sol no Quadrado'],['🕯️','Jantar no Uxuá (falésia)'],
-    ['📷','Ensaio de fotos do casal'],['🪶','Reserva Pataxó da Jaqueira'],['💆','Massagem para o casal'],
-    ['🛶','Noite em Caraíva'],['🏝️','Falésias do Taípe'],['🎧','Festa eletrônica ou luau'],
-    ['🎶','Bar com MPB no Mucugê'],['⛵','Coroa Alta'],['🏛️','Cidade Histórica'],['🍹','Passarela do Álcool']
-  ];
-  var mg = document.getElementById('mgrid');
-  matchItems.forEach(function(it, i){
-    var c = document.createElement('div'); c.className='mcard';
-    c.innerHTML = '<span class="em">'+it[0]+'</span><span class="nm">'+it[1]+'</span>';
-    [['a','Eu'],['b','Você']].forEach(function(w){
-      var b = document.createElement('button'); b.className='hbtn '+w[0]; b.type='button';
-      b.textContent = '♥'; b.title = w[1]; b.setAttribute('aria-label', w[1] + ': ' + it[1]);
-      var k='m'+i+w[0];
-      b.onclick = function(){ state[k]=!state[k]; save(); paintMatch(); };
-      c.appendChild(b);
-    });
-    mg.appendChild(c);
+/* migra o que foi marcado na versão anterior */
+(function(){ try{
+  if(localStorage.getItem(LS+'_mig')) return;
+  var old = JSON.parse(localStorage.getItem('ps_state_v2')||'{}');
+  Object.keys(old).forEach(function(k){
+    if(!old[k]) return;
+    var m=k.match(/^m(\d+)([ab])$/); if(m) setIn(S,['match',m[1]+m[2]],true);
+    var t=k.match(/^t(\d+)$/); if(t) setIn(S,['todo',t[1]],true);
   });
-  function paintMatch(){
-    var n=0;
-    mg.querySelectorAll('.mcard').forEach(function(c,i){
-      var a=!!state['m'+i+'a'], b=!!state['m'+i+'b'];
-      c.querySelector('.hbtn.a').classList.toggle('on',a);
-      c.querySelector('.hbtn.b').classList.toggle('on',b);
-      c.classList.toggle('both',a&&b); if(a&&b) n++;
+  var p=localStorage.getItem('ps_plan'); if(p && !S.plan) S.plan=p;
+  localStorage.setItem(LS+'_mig','1'); persist();
+}catch(e){} })();
+
+/* ===================== SINCRONIZAÇÃO ===================== */
+var syncEl = document.getElementById('sync');
+function status(t,c){ syncEl.textContent=t; syncEl.className='sync '+c; }
+function url(path){ return DB_URL.replace(/\/+$/,'')+'/'+ROOT+(path?'/'+path:'')+'.json'; }
+function remotePut(path,v){
+  if(!DB_URL) return;
+  var val = (v===undefined?null:v);
+  status('Salvando…','busy');
+  fetch(url(path),{method:'PUT',body:JSON.stringify(val)})
+    .then(function(r){ if(!r.ok) throw new Error(r.status); delete pending[path]; persist(); status('☁️ Sincronizado','ok'); })
+    .catch(function(){ pending[path]=val; persist(); status('⚠️ Sem conexão · salvo aqui','warn'); });
+}
+function flush(){ Object.keys(pending).forEach(function(p){ remotePut(p,pending[p]); }); }
+function applyRemote(path,data){
+  if(path==='/'){
+    if(data===null){ if(Object.keys(S).length) remotePut('',S); return; }
+    S = data;
+    Object.keys(pending).forEach(function(p){ setIn(S,p.split('/'),pending[p]); });
+  } else {
+    setIn(S,path.replace(/^\/+/,'').split('/'),data);
+  }
+  persist(); renderAll();
+}
+function connect(){
+  if(!DB_URL){ status('📱 Salvo só neste aparelho','local'); return; }
+  if(!window.EventSource){ status('⚠️ Navegador sem sincronização','warn'); return; }
+  status('Conectando…','busy');
+  var es = new EventSource(url(''));
+  es.addEventListener('put',function(e){ var d=JSON.parse(e.data); applyRemote(d.path,d.data); status('☁️ Sincronizado','ok'); });
+  es.addEventListener('patch',function(e){ var d=JSON.parse(e.data); Object.keys(d.data||{}).forEach(function(k){ applyRemote((d.path==='/'?'':d.path)+'/'+k,d.data[k]); }); });
+  es.addEventListener('open',flush);
+  es.addEventListener('error',function(){ status('⚠️ Reconectando…','warn'); });
+  es.addEventListener('cancel',function(){ status('⚠️ Banco recusou o acesso','warn'); });
+  window.addEventListener('online',flush);
+}
+
+/* ===================== PLANO A/B ===================== */
+function setPlan(p){ set('plan',p); }
+function renderPlan(){
+  var p = S.plan==='B'?'B':'A';
+  document.body.className='plan'+p;
+  document.getElementById('bA').classList.toggle('on',p==='A');
+  document.getElementById('bB').classList.toggle('on',p==='B');
+}
+
+/* ===================== FEITO (bolinhas) ===================== */
+document.querySelectorAll('article.day').forEach(function(day){
+  day.querySelectorAll('ol.tl').forEach(function(ol,oi){
+    ol.querySelectorAll('li').forEach(function(li,i){
+      var k = day.id+'_'+oi+'_'+i;
+      li.dataset.k = k;
+      var b=document.createElement('button'); b.type='button'; b.className='dk';
+      b.setAttribute('aria-label','Marcar como feito'); b.title='Marcar como feito';
+      b.onclick=function(){ set('done/'+k, getIn(S,['done',k])?null:true); };
+      li.appendChild(b);
     });
-    document.getElementById('mcount').textContent=n;
-  }
-  paintMatch();
-
-  /* pendências */
-  var todos = [
-    ['Ligar na Azul Viagens (4003-1181): o traslado aeroporto–hotel está incluso?','esta semana'],
-    ['Reservar o Recife de Fora para o dia 8 (ou 9)','esta semana · confirmar horário pela maré'],
-    ['Reservar a visita à Reserva Pataxó da Jaqueira','dia 11 · horário mais tarde'],
-    ['Decidir: Plano A ou Plano B (Caraíva)?','se for B, reservar a pousada'],
-    ['Reservar o jantar romântico','dia 10 · Uxuá ou Quadrado'],
-    ['Achar e combinar o fotógrafo do ensaio','dia 10 · 16h30 no Quadrado'],
-    ['Ver day use de spa ou massagem','dia 11 à tarde'],
-    ['Olhar o Instagram dos beach clubs: tem festa eletrônica ou luau?','dias 11 ou 12'],
-    ['Confirmar que a mala vai direto até Porto Seguro','no check-in em Prudente'],
-    ['Mala: protetor, roupa para o ensaio, chinelo, máscara de snorkel','']
-  ];
-  var tl = document.getElementById('todoList');
-  todos.forEach(function(t,i){
-    var l = document.createElement('label');
-    var cb = document.createElement('input'); cb.type='checkbox'; cb.checked=!!state['t'+i];
-    cb.onchange=function(){ state['t'+i]=cb.checked; save(); paintTodo(); };
-    var s = document.createElement('span'); s.textContent=t[0];
-    if(t[1]){ var w=document.createElement('span'); w.className='when'; w.textContent=t[1]; s.appendChild(w); }
-    l.appendChild(cb); l.appendChild(s); tl.appendChild(l);
   });
-  function paintTodo(){
-    var done=0; todos.forEach(function(_,i){ if(state['t'+i]) done++; });
-    var p=Math.round(done/todos.length*100);
-    document.getElementById('pfill').style.width=p+'%';
-    document.getElementById('ppct').textContent=done+'/'+todos.length;
-  }
-  paintTodo();
+});
+function renderDone(){
+  document.querySelectorAll('ol.tl li[data-k]').forEach(function(li){
+    var d=!!getIn(S,['done',li.dataset.k]);
+    li.classList.toggle('done',d);
+    li.querySelector('.dk').title = d?'Feito! Toque para desmarcar':'Marcar como feito';
+  });
+}
 
-  /* nav ativo + sombra */
-  var nav=document.getElementById('nav'), links=[].slice.call(nav.querySelectorAll('a'));
-  var targets=links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
-  function onScroll(){
-    nav.classList.toggle('stuck', nav.getBoundingClientRect().top<=0);
-    var cur=0; targets.forEach(function(t,i){ if(t && t.getBoundingClientRect().top < 140) cur=i; });
-    links.forEach(function(a,i){ a.classList.toggle('active', i===cur); });
-    var act=links[cur]; if(act && act.classList.contains('active')){
-      var w=nav.firstElementChild, r=act.offsetLeft-w.clientWidth/2+act.clientWidth/2;
-      if(Math.abs(w.scrollLeft-r)>40) w.scrollTo({left:r,behavior:'smooth'});
-    }
+/* ===================== ESCOLHAS E NOTAS POR DIA ===================== */
+var CHOICES = {
+  d8:  {t:'Recife de Fora vai ser no', o:['Dia 8','Dia 9']},
+  d10: {t:'Jantar romântico', o:['Uxuá','Quadrado']},
+  d11: {t:'Noite', o:['Série no quarto','Festa ou luau']},
+  d13: {t:'Manhã', o:['Coroa Alta','Preguiça'], cls:'onlyA'}
+};
+var noteTimers = {};
+document.querySelectorAll('article.day').forEach(function(day){
+  var id=day.id, foot=document.createElement('div'); foot.className='day-foot';
+  var c=CHOICES[id];
+  if(c){
+    var w=document.createElement('div'); w.className='choice'+(c.cls?' '+c.cls:'');
+    var l=document.createElement('span'); l.className='cl'; l.textContent=c.t; w.appendChild(l);
+    var chips=document.createElement('div'); chips.className='chips';
+    c.o.forEach(function(opt){
+      var b=document.createElement('button'); b.type='button'; b.className='ch'; b.textContent=opt; b.dataset.c=id; b.dataset.v=opt;
+      b.onclick=function(){ set('choice/'+id, getIn(S,['choice',id])===opt?null:opt); };
+      chips.appendChild(b);
+    });
+    w.appendChild(chips); foot.appendChild(w);
   }
-  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  var ta=document.createElement('textarea'); ta.className='note'; ta.rows=2; ta.dataset.n=id;
+  ta.placeholder='Notas do dia: o que acharam, dicas, endereços…'; ta.maxLength=2000;
+  ta.oninput=function(){ clearTimeout(noteTimers[id]); noteTimers[id]=setTimeout(function(){ set('note/'+id, ta.value.trim()?ta.value:null); },700); };
+  foot.appendChild(ta);
+  day.appendChild(foot);
+});
+function renderDays(){
+  document.querySelectorAll('.ch').forEach(function(b){ b.classList.toggle('on', getIn(S,['choice',b.dataset.c])===b.dataset.v); });
+  document.querySelectorAll('textarea.note').forEach(function(ta){
+    if(document.activeElement===ta) return;
+    ta.value = getIn(S,['note',ta.dataset.n]) || '';
+  });
+}
 
-  /* animação de entrada */
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); },{rootMargin:'0px 0px -8% 0px'});
-    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
-  } else { document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); }); }
+/* ===================== MATCH ===================== */
+var matchItems = [
+  ['🤿','Piscinas naturais do Recife de Fora'],['🏖️','Beach club em Pitinga'],['🎨','Beco das Cores e Mucugê'],
+  ['🍣','Sushi no Takeshi'],['🌅','Pôr do sol no Quadrado'],['🕯️','Jantar no Uxuá (falésia)'],
+  ['📷','Ensaio de fotos do casal'],['🪶','Reserva Pataxó da Jaqueira'],['💆','Massagem para o casal'],
+  ['🛶','Noite em Caraíva'],['🏝️','Falésias do Taípe'],['🎧','Festa eletrônica ou luau'],
+  ['🎶','Bar com MPB no Mucugê'],['⛵','Coroa Alta'],['🏛️','Cidade Histórica'],['🍹','Passarela do Álcool']
+];
+var mg=document.getElementById('mgrid');
+matchItems.forEach(function(it,i){
+  var c=document.createElement('div'); c.className='mcard';
+  var em=document.createElement('span'); em.className='em'; em.textContent=it[0];
+  var n=document.createElement('span'); n.className='nm'; n.textContent=it[1];
+  c.appendChild(em); c.appendChild(n);
+  ['a','b'].forEach(function(w){
+    var b=document.createElement('button'); b.type='button'; b.className='hbtn '+w; b.textContent='♥'; b.dataset.w=w;
+    b.onclick=function(){ set('match/'+i+w, getIn(S,['match',i+w])?null:true); };
+    c.appendChild(b);
+  });
+  mg.appendChild(c);
+});
+['a','b'].forEach(function(w){
+  var inp=document.getElementById('n'+w), t;
+  inp.oninput=function(){ clearTimeout(t); t=setTimeout(function(){ set('names/'+w, inp.value.trim().slice(0,20)||null); },500); };
+});
+function renderMatch(){
+  var cnt=0;
+  mg.querySelectorAll('.mcard').forEach(function(c,i){
+    var a=!!getIn(S,['match',i+'a']), b=!!getIn(S,['match',i+'b']);
+    var ba=c.querySelector('.hbtn.a'), bb=c.querySelector('.hbtn.b');
+    ba.classList.toggle('on',a); bb.classList.toggle('on',b);
+    ba.title=nm('a'); bb.title=nm('b');
+    ba.setAttribute('aria-label',nm('a')+': '+matchItems[i][1]); bb.setAttribute('aria-label',nm('b')+': '+matchItems[i][1]);
+    c.classList.toggle('both',a&&b); if(a&&b) cnt++;
+  });
+  document.getElementById('mcount').textContent=cnt;
+  ['a','b'].forEach(function(w){ var inp=document.getElementById('n'+w); if(document.activeElement!==inp) inp.value=getIn(S,['names',w])||''; });
+}
+
+/* ===================== PENDÊNCIAS ===================== */
+var todos = [
+  ['Ligar na Azul Viagens (4003-1181): o traslado aeroporto–hotel está incluso?','esta semana'],
+  ['Reservar o Recife de Fora para o dia 8 (ou 9)','esta semana · confirmar horário pela maré'],
+  ['Reservar a visita à Reserva Pataxó da Jaqueira','dia 11 · horário mais tarde'],
+  ['Decidir: Plano A ou Plano B (Caraíva)?','se for B, reservar a pousada'],
+  ['Reservar o jantar romântico','dia 10 · Uxuá ou Quadrado'],
+  ['Achar e combinar o fotógrafo do ensaio','dia 10 · 16h30 no Quadrado'],
+  ['Ver day use de spa ou massagem','dia 11 à tarde'],
+  ['Olhar o Instagram dos beach clubs: tem festa eletrônica ou luau?','dias 11 ou 12'],
+  ['Confirmar que a mala vai direto até Porto Seguro','no check-in em Prudente'],
+  ['Mala: protetor, roupa para o ensaio, chinelo, máscara de snorkel','']
+];
+var tl=document.getElementById('todoList');
+todos.forEach(function(t,i){
+  var l=document.createElement('label');
+  var cb=document.createElement('input'); cb.type='checkbox'; cb.dataset.i=i;
+  cb.onchange=function(){ set('todo/'+i, cb.checked||null); };
+  var s=document.createElement('span'); s.textContent=t[0];
+  if(t[1]){ var w=document.createElement('span'); w.className='when'; w.textContent=t[1]; s.appendChild(w); }
+  l.appendChild(cb); l.appendChild(s); tl.appendChild(l);
+});
+function renderTodo(){
+  var done=0;
+  tl.querySelectorAll('input').forEach(function(cb){ cb.checked=!!getIn(S,['todo',cb.dataset.i]); if(cb.checked) done++; });
+  document.getElementById('pfill').style.width=Math.round(done/todos.length*100)+'%';
+  document.getElementById('ppct').textContent=done+'/'+todos.length;
+}
+
+/* ===================== GASTOS ===================== */
+var gdia=document.getElementById('gdia'), gquem=document.getElementById('gquem');
+(function(){
+  var now=new Date(), def='pre';
+  if(now.getFullYear()===2026 && now.getMonth()===11 && now.getDate()>=7 && now.getDate()<=14) def='d'+now.getDate();
+  DIAS.forEach(function(d){ var o=document.createElement('option'); o.value=d[0]; o.textContent=d[1]; if(d[0]===def) o.selected=true; gdia.appendChild(o); });
+  [['a',''],['b',''],['div','Dividido']].forEach(function(q){ var o=document.createElement('option'); o.value=q[0]; o.textContent=q[1]; gquem.appendChild(o); });
+})();
+document.getElementById('gform').onsubmit=function(e){
+  e.preventDefault();
+  var desc=document.getElementById('gdesc'), val=document.getElementById('gval');
+  var raw=String(val.value).replace(/[^\d,.]/g,'');
+  if(raw.indexOf(',')>=0) raw=raw.replace(/\./g,'').replace(',','.');
+  var v=parseFloat(raw);
+  if(!(v>0) || !desc.value.trim()){ val.focus(); return; }
+  var id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  set('gastos/'+id,{d:desc.value.trim().slice(0,120),v:Math.round(v*100)/100,dia:gdia.value,q:gquem.value,ts:Date.now()});
+  desc.value=''; val.value=''; desc.focus();
+};
+function renderGastos(){
+  gquem.options[0].textContent='Pagou: '+nm('a'); gquem.options[1].textContent='Pagou: '+nm('b');
+  var G=S.gastos||{}, ids=Object.keys(G), tot=0, pa=0, pb=0;
+  ids.forEach(function(id){ var g=G[id]; tot+=g.v||0; if(g.q==='a') pa+=g.v||0; else if(g.q==='b') pb+=g.v||0; });
+  document.getElementById('gtot').textContent=brl(tot);
+  document.getElementById('gsob').textContent=brl(ORC-tot);
+  document.getElementById('gna').textContent=brl(pa); document.getElementById('gla').textContent=nm('a')+' pagou';
+  document.getElementById('gnb').textContent=brl(pb); document.getElementById('glb').textContent=nm('b')+' pagou';
+  var pct=tot/ORC*100, bar=document.getElementById('gbar');
+  bar.firstElementChild.style.width=Math.min(pct,100)+'%'; bar.classList.toggle('over',pct>100);
+  document.getElementById('gpct').textContent=Math.round(pct)+'% do orçamento';
+  var ac=document.getElementById('gacerto'), diff=(pa-pb)/2;
+  if(Math.abs(diff)>=0.01){ ac.hidden=false; ac.textContent='⚖️ Pra ficar meio a meio: '+(diff>0?nm('b'):nm('a'))+' passa '+brl(Math.abs(diff))+' para '+(diff>0?nm('a'):nm('b'))+'.'; }
+  else ac.hidden=true;
+  var list=document.getElementById('glist'); list.innerHTML='';
+  if(!ids.length){ var e=document.createElement('div'); e.className='gempty'; e.textContent='Nenhum gasto anotado ainda.'; list.appendChild(e); return; }
+  DIAS.forEach(function(d){
+    var its=ids.filter(function(id){ return G[id].dia===d[0]; }).sort(function(x,y){ return (G[x].ts||0)-(G[y].ts||0); });
+    if(!its.length) return;
+    var sub=its.reduce(function(a,id){ return a+(G[id].v||0); },0);
+    var box=document.createElement('div'); box.className='gday';
+    var h=document.createElement('h4'); var h1=document.createElement('span'); h1.textContent=d[1]; var h2=document.createElement('span'); h2.textContent=brl(sub);
+    h.appendChild(h1); h.appendChild(h2); box.appendChild(h);
+    its.forEach(function(id){
+      var g=G[id], r=document.createElement('div'); r.className='grow';
+      var a=document.createElement('span'); a.textContent=g.d;
+      var q=document.createElement('span'); q.className='q '+g.q; q.textContent=g.q==='a'?nm('a'):g.q==='b'?nm('b'):'Dividido';
+      var v=document.createElement('span'); v.className='val'; v.textContent=brl(g.v);
+      var x=document.createElement('button'); x.type='button'; x.className='del'; x.textContent='✕'; x.title='Apagar'; x.setAttribute('aria-label','Apagar '+g.d);
+      x.onclick=function(){ set('gastos/'+id,null); };
+      r.appendChild(a); r.appendChild(q); r.appendChild(v); r.appendChild(x); box.appendChild(r);
+    });
+    list.appendChild(box);
+  });
+}
+
+/* ===================== RENDER ===================== */
+function renderAll(){ renderPlan(); renderDone(); renderDays(); renderMatch(); renderTodo(); renderGastos(); }
+renderAll();
+connect();
+
+/* ===================== CONTAGEM REGRESSIVA ===================== */
+(function(){
+  var trip=new Date(2026,11,7), end=new Date(2026,11,14,23,59), now=new Date();
+  var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  var d=Math.round((trip-today)/86400000), el=document.getElementById('cd');
+  if(d>1) el.textContent='Faltam '+d+' dias';
+  else if(d===1) el.textContent='É amanhã!';
+  else if(d===0) el.textContent='É hoje! Boa viagem';
+  else if(now<=end) el.textContent='Dia '+(1-d)+' de 8, aproveitem';
+  else el.textContent='Foi incrível ♥';
+})();
+
+/* ===================== NAV ATIVO ===================== */
+var nav=document.getElementById('nav'), links=[].slice.call(nav.querySelectorAll('a'));
+var targets=links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+function onScroll(){
+  nav.classList.toggle('stuck', nav.getBoundingClientRect().top<=0);
+  var cur=0; targets.forEach(function(t,i){ if(t && t.getBoundingClientRect().top<140) cur=i; });
+  links.forEach(function(a,i){ a.classList.toggle('active',i===cur); });
+  var act=links[cur], w=nav.firstElementChild, r=act.offsetLeft-w.clientWidth/2+act.clientWidth/2;
+  if(Math.abs(w.scrollLeft-r)>40) w.scrollTo({left:r,behavior:'smooth'});
+}
+window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+/* ===================== ANIMAÇÃO ===================== */
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+} else document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
 </script>
+
 </body>
 </html>
