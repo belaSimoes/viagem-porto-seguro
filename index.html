@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Porto Seguro · 07 a 14 de dezembro de 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f1e9; --paper:#fffdf8; --ink:#1f2a2e; --ink-2:#44514f; --muted:#7a8380; --line:#e8e0d2; --line-2:#f0e9dd;
+    --sea:#0e6b74; --sea-2:#1d8b8f; --sea-soft:#e2f0ee;
+    --coral:#e2704a; --coral-soft:#fcebe3;
+    --gold:#c99a2e; --gold-soft:#f8efd8;
+    --leaf:#4d7a4f; --leaf-soft:#e6efe2;
+    --shadow:0 1px 2px rgba(31,42,46,.05),0 8px 24px -12px rgba(31,42,46,.18);
+    --serif:"Fraunces",Georgia,"Times New Roman",serif;
+    --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --r:20px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:var(--sea);text-underline-offset:3px}
+  .wrap{max-width:880px;margin:0 auto;padding:0 22px}
+  h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;margin:0}
+  .eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;overflow:hidden;color:#fff;
+    background:linear-gradient(180deg,#f3b27a 0%,#e98a63 26%,#b9687a 48%,#3f6f86 74%,#0e5a63 100%);}
+  .hero .sun{position:absolute;left:50%;top:150px;width:220px;height:220px;margin-left:-110px;border-radius:50%;
+    background:radial-gradient(circle,#ffe7b8 0%,#ffcf8a 55%,rgba(255,207,138,0) 72%);opacity:.9}
+  .hero .inner{position:relative;z-index:2;padding:64px 22px 150px;text-align:center}
+  .hero .eyebrow{color:rgba(255,255,255,.85)}
+  .hero h1{font-size:clamp(44px,9vw,84px);line-height:1;margin:14px 0 12px;font-weight:600}
+  .hero h1 em{font-style:italic;font-weight:400}
+  .hero p.lead{font-size:clamp(16px,2.4vw,19px);margin:0 auto;max-width:560px;opacity:.95}
+  .countdown{display:inline-flex;align-items:center;gap:8px;margin-top:22px;background:rgba(255,255,255,.16);
+    border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px);padding:8px 16px;border-radius:999px;font-weight:600;font-size:14px}
+  .countdown .dot{width:8px;height:8px;border-radius:50%;background:#ffd27a;box-shadow:0 0 0 4px rgba(255,210,122,.3)}
+  .waves{position:absolute;left:0;right:0;bottom:-1px;z-index:1;display:block;width:100%;height:140px}
+
+  /* stats */
+  .stats{position:relative;z-index:3;margin-top:-56px;display:grid;grid-template-columns:repeat(4,1fr);
+    background:var(--paper);border-radius:var(--r);box-shadow:var(--shadow);border:1px solid var(--line)}
+  .stat{padding:18px 16px;text-align:center;border-right:1px solid var(--line-2)}
+  .stat:last-child{border-right:0}
+  .stat .v{font-family:var(--serif);font-size:28px;font-weight:600;line-height:1.1;color:var(--sea)}
+  .stat .l{font-size:12.5px;color:var(--muted);margin-top:4px}
+  @media (max-width:620px){ .stats{grid-template-columns:repeat(2,1fr)} .stat:nth-child(2){border-right:0} .stat:nth-child(-n+2){border-bottom:1px solid var(--line-2)} }
+
+  /* ---------- NAV ---------- */
+  nav.days{position:sticky;top:0;z-index:20;margin-top:28px;background:rgba(246,241,233,.86);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+  nav.days.stuck{border-bottom-color:var(--line)}
+  nav.days .wrap{display:flex;gap:4px;overflow-x:auto;padding:10px 22px;scrollbar-width:none}
+  nav.days .wrap::-webkit-scrollbar{display:none}
+  nav.days a{flex:none;text-decoration:none;color:var(--ink-2);font-size:13.5px;font-weight:500;padding:7px 13px;border-radius:999px;transition:all .15s}
+  nav.days a:hover{background:var(--line-2)}
+  nav.days a.active{background:var(--ink);color:#fff}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:40px 0 8px;scroll-margin-top:60px}
+  .sec-head{margin-bottom:20px}
+  .sec-head h2{font-size:clamp(28px,4.5vw,38px);margin-top:6px}
+  .sec-head p{color:var(--ink-2);margin:8px 0 0;max-width:620px}
+
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--shadow)}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  .card h3{font-size:20px;display:flex;align-items:center;gap:10px}
+  .ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:18px;flex:none}
+
+  .flight{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:14px 0;border-bottom:1px dashed var(--line)}
+  .flight:last-of-type{border-bottom:0}
+  .flight .code{font-family:var(--serif);font-size:26px;font-weight:600;line-height:1}
+  .flight .time{font-size:13px;color:var(--muted)}
+  .flight .mid{text-align:center;font-size:12px;color:var(--muted)}
+  .flight .mid .line{display:block;width:70px;height:1px;background:var(--line);margin:6px auto;position:relative}
+  .flight .mid .line:after{content:"✈";position:absolute;left:50%;top:-9px;transform:translateX(-50%);background:var(--paper);padding:0 4px;color:var(--sea);font-size:12px}
+  .flight .r{text-align:right}
+  .leg-title{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--coral);margin-top:14px}
+
+  dl.kv{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;margin:16px 0 0;font-size:15px}
+  dl.kv dt{color:var(--muted);font-size:13px;padding-top:2px}
+  dl.kv dd{margin:0}
+
+  .callout{display:flex;gap:12px;align-items:flex-start;padding:14px 18px;border-radius:14px;font-size:15px;margin-top:16px}
+  .callout .e{font-size:18px;line-height:1.4}
+  .callout.warn{background:var(--coral-soft);color:#6b2f1a}
+  .callout.info{background:var(--sea-soft);color:#0b4c52}
+
+  /* regions */
+  .regions{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:16px}
+  .region{border-radius:16px;padding:16px;border:1px solid var(--line);background:#fff;position:relative;overflow:hidden}
+  .region:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+  .region b{font-family:var(--serif);font-size:18px;font-weight:600;display:block}
+  .region .dist{font-size:12px;color:var(--muted);margin:2px 0 8px}
+  .region p{margin:0;font-size:14px;color:var(--ink-2)}
+  .region .fit{display:inline-block;margin-top:10px;font-size:12px;font-weight:600;color:var(--c)}
+
+  /* ---------- TOGGLE ---------- */
+  .toggle{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px;margin:4px 0 26px;box-shadow:var(--shadow)}
+  .toggle .pill{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:999px;background:var(--ink);transition:transform .3s cubic-bezier(.4,.1,.2,1)}
+  body.planB .toggle .pill{transform:translateX(100%)}
+  .toggle button{position:relative;z-index:1;border:0;background:transparent;padding:10px 20px;border-radius:999px;font:500 14.5px var(--sans);cursor:pointer;color:var(--ink-2);transition:color .2s;white-space:nowrap}
+  .toggle button.on{color:#fff}
+  .toggle button small{display:block;font-size:11.5px;opacity:.7;font-weight:400}
+  body.planA .onlyB, body.planB .onlyA{display:none}
+
+  /* ---------- DAYS ---------- */
+  .day{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);margin-bottom:20px;box-shadow:var(--shadow);overflow:hidden;scroll-margin-top:66px}
+  .day-head{display:flex;gap:18px;align-items:flex-start;padding:22px 24px 18px;background:linear-gradient(180deg,var(--soft) 0%,rgba(255,255,255,0) 100%)}
+  .date{flex:none;width:64px;text-align:center;border-radius:16px;background:#fff;border:1px solid var(--line);padding:8px 0 6px}
+  .date .w{display:block;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+  .date .n{display:block;font-family:var(--serif);font-size:32px;font-weight:600;line-height:1.05}
+  .date .m{display:block;font-size:11px;color:var(--muted)}
+  .day-head .t{flex:1;min-width:0}
+  .where{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+  .day-head h3{font-size:clamp(20px,3vw,24px);line-height:1.25;margin:4px 0 6px}
+  .day-head .sub{font-size:14.5px;color:var(--ink-2)}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .tag{font-size:12px;font-weight:500;padding:3px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink-2)}
+
+  ol.tl{list-style:none;margin:0;padding:4px 24px 22px 24px;position:relative}
+  ol.tl li{position:relative;display:grid;grid-template-columns:86px 1fr;gap:14px;padding:12px 0}
+  ol.tl li:before{content:"";position:absolute;left:96px;top:0;bottom:0;width:2px;background:var(--line-2)}
+  ol.tl li:first-child:before{top:20px}
+  ol.tl li:last-child:before{bottom:calc(100% - 20px)}
+  ol.tl li:after{content:"";position:absolute;left:91px;top:17px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--c)}
+  ol.tl li.hl:after{background:var(--c)}
+  .h{font-size:13px;font-weight:600;color:var(--ink-2);padding-top:2px;font-variant-numeric:tabular-nums}
+  .tx{padding-left:14px;font-size:15.5px;color:var(--ink-2)}
+  .tx b{color:var(--ink);font-weight:600}
+  .alt{margin:0 24px 22px;padding:14px 18px;border-radius:14px;background:var(--soft);font-size:14.5px;color:var(--ink-2)}
+  .alt b{color:var(--ink)}
+
+  .c-sea{--c:var(--sea);--soft:var(--sea-soft)}
+  .c-coral{--c:var(--coral);--soft:var(--coral-soft)}
+  .c-gold{--c:var(--gold);--soft:var(--gold-soft)}
+  .c-leaf{--c:var(--leaf);--soft:var(--leaf-soft)}
+
+  @media (max-width:560px){
+    .day-head{padding:18px 18px 14px;gap:14px}
+    .date{width:56px}
+    ol.tl{padding:0 18px 18px}
+    ol.tl li{grid-template-columns:62px 1fr;gap:10px}
+    ol.tl li:before{left:70px} ol.tl li:after{left:65px}
+    .alt{margin:0 18px 18px}
+  }
+
+  /* ---------- BUDGET ---------- */
+  .budget-row{display:grid;grid-template-columns:1fr 120px 120px;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line-2);font-size:15px}
+  .budget-row.head{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:0}
+  .budget-row .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .budget-row.total{border-bottom:0;border-top:2px solid var(--ink);font-weight:700;padding-top:14px}
+  .budget-row.total .n{font-family:var(--serif);font-size:19px}
+  .meter{margin-top:22px}
+  .meter .lbl{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:6px}
+  .bar{position:relative;height:12px;border-radius:999px;background:var(--line-2);overflow:visible;margin-bottom:16px}
+  .bar .rng{position:absolute;top:0;bottom:0;border-radius:999px}
+  .bar .cap{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--ink)}
+  .bar .cap span{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:600;white-space:nowrap;color:var(--ink)}
+  .extras{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:20px}
+  .extra{border:1px dashed var(--line);border-radius:14px;padding:12px 14px;background:#fff}
+  .extra .e{font-size:20px}
+  .extra b{display:block;font-size:14.5px;margin-top:4px}
+  .extra span{font-size:13px;color:var(--muted)}
+  @media (max-width:520px){ .budget-row{grid-template-columns:1fr 92px 92px;font-size:14px} }
+
+  /* ---------- MATCH ---------- */
+  .match-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+  .legend{display:flex;gap:14px;font-size:13px;color:var(--muted)}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+  .score{font-family:var(--serif);font-size:20px;font-weight:600}
+  .score span{color:var(--coral)}
+  .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+  .mcard{position:relative;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 12px 12px 14px;transition:all .2s}
+  .mcard .nm{flex:1;font-size:14.5px;line-height:1.3}
+  .mcard .em{font-size:18px}
+  .hbtn{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:13px;font-weight:700;color:var(--muted);display:grid;place-items:center;transition:all .15s;flex:none}
+  .hbtn:hover{border-color:var(--ink-2)}
+  .hbtn.a.on{background:var(--sea);border-color:var(--sea);color:#fff}
+  .hbtn.b.on{background:var(--coral);border-color:var(--coral);color:#fff}
+  .mcard.both{border-color:var(--coral);background:linear-gradient(135deg,#fff 0%,var(--coral-soft) 100%);box-shadow:0 6px 18px -10px rgba(226,112,74,.6)}
+  .mcard.both:after{content:"match ♥";position:absolute;top:-9px;right:12px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--coral);color:#fff;padding:2px 8px;border-radius:999px}
+
+  /* ---------- TODO ---------- */
+  .progress{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+  .progress .track{flex:1;height:8px;background:var(--line-2);border-radius:999px;overflow:hidden}
+  .progress .fill{height:100%;width:0;background:linear-gradient(90deg,var(--sea),var(--sea-2));border-radius:999px;transition:width .3s}
+  .progress .pct{font-size:13px;font-weight:600;color:var(--ink-2);min-width:48px;text-align:right}
+  .todo label{display:flex;gap:14px;align-items:flex-start;padding:13px 4px;border-bottom:1px solid var(--line-2);cursor:pointer;font-size:15px;color:var(--ink-2)}
+  .todo label:last-child{border-bottom:0}
+  .todo input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;margin:0;border:2px solid var(--line);border-radius:7px;background:#fff;cursor:pointer;display:grid;place-items:center;transition:all .15s}
+  .todo input:checked{background:var(--sea);border-color:var(--sea)}
+  .todo input:checked:after{content:"✓";color:#fff;font-size:13px;font-weight:700}
+  .todo input:checked + span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+  .todo .when{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+
+  /* avoid */
+  .avoid{display:grid;gap:10px}
+  .avoid div{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--ink-2)}
+  .avoid .x{flex:none;width:24px;height:24px;border-radius:50%;background:var(--coral-soft);color:var(--coral);display:grid;place-items:center;font-size:12px;font-weight:700}
+
+  footer{margin-top:48px;padding:32px 0 56px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+  footer .src{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 16px}
+  footer .sign{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--ink-2)}
+
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){ .reveal{opacity:1;transform:none;transition:none} html{scroll-behavior:auto} }
+  @media print{
+    nav.days,.toggle,.countdown{display:none} body{background:#fff}
+    .hero{color:#000;background:none}.hero .sun,.waves{display:none}.hero .inner{padding:20px 0}
+    .stats{margin-top:0}.day,.card{break-inside:avoid;box-shadow:none}.reveal{opacity:1;transform:none}
+    body.planA .onlyB,body.planB .onlyA{display:none}
+  }
+</style>
+</head>
+<body class="planA">
+
+<header class="hero">
+  <div class="sun"></div>
+  <div class="inner">
+    <div class="eyebrow">Costa do Descobrimento · Bahia</div>
+    <h1>Porto <em>Seguro</em></h1>
+    <p class="lead">Nossa primeira viagem juntos: sete noites de praia, cultura, boa comida e pôr do sol, de 7 a 14 de dezembro de 2026.</p>
+    <div class="countdown"><span class="dot"></span><span id="cd">—</span></div>
+  </div>
+  <svg class="waves" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,70 C240,20 420,110 720,70 C1020,30 1200,100 1440,60 L1440,140 L0,140 Z" fill="#0e6b74" opacity=".35"/>
+    <path d="M0,95 C260,60 460,130 760,95 C1040,62 1220,120 1440,90 L1440,140 L0,140 Z" fill="#1d8b8f" opacity=".45"/>
+    <path d="M0,118 C300,95 520,140 820,118 C1080,100 1260,132 1440,115 L1440,140 L0,140 Z" fill="#f6f1e9"/>
+  </svg>
+</header>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><div class="v">7</div><div class="l">noites no Casa Blanca</div></div>
+    <div class="stat"><div class="v">6</div><div class="l">dias inteiros pra aproveitar</div></div>
+    <div class="stat"><div class="v">~R$ 3 mil</div><div class="l">pra gastar lá</div></div>
+    <div class="stat"><div class="v">🌑 9/12</div><div class="l">lua nova: maré boa</div></div>
+  </div>
+</div>
+
+<nav class="days" id="nav"><div class="wrap">
+  <a href="#base">Base</a><a href="#d7">Seg 7</a><a href="#d8">Ter 8</a><a href="#d9">Qua 9</a><a href="#d10">Qui 10</a><a href="#d11">Sex 11</a><a href="#d12">Sáb 12</a><a href="#d13">Dom 13</a><a href="#d14">Seg 14</a><a href="#grana">Orçamento</a><a href="#match">Match</a><a href="#todo">Pendências</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- BASE -->
+<section id="base">
+  <div class="sec-head reveal">
+    <div class="eyebrow">O que já está fechado</div>
+    <h2>A base da viagem</h2>
+  </div>
+
+  <div class="grid2">
+    <div class="card reveal">
+      <h3><span class="ic" style="background:var(--sea-soft)">✈️</span>Voos Azul</h3>
+      <div class="leg-title">Ida · seg 07/12</div>
+      <div class="flight">
+        <div><div class="code">PPB</div><div class="time">05:55</div></div>
+        <div class="mid">voo 4474<span class="line"></span>conexão</div>
+        <div class="r"><div class="code">VCP</div><div class="time">07:20</div></div>
+      </div>
+      <div class="flight">
+        <div><div class="code">VCP</div><div class="time">12:55</div></div>
+        <div class="mid">voo 4930<span class="line"></span>A320</div>
+        <div class="r"><div class="code">BPS</div><div class="time">15:00</div></div>
+      </div>
+      <div class="leg-title">Volta · seg 14/12</div>
+      <div class="flight">
+        <div><div class="code">BPS</div><div class="time">13:00</div></div>
+        <div class="mid">voo 2213<span class="line"></span>direto</div>
+        <div class="r"><div class="code">PPB</div><div class="time">15:20</div></div>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <h3><span class="ic" style="background:var(--coral-soft)">🏨</span>Hospedagem</h3>
+      <dl class="kv">
+        <dt>Hotel</dt><dd><b>Casa Blanca Porto Seguro</b></dd>
+        <dt>Endereço</dt><dd>R. da Consolação, 282<br>Areião, Cidade Baixa</dd>
+        <dt>Quarto</dt><dd>Duplo Standard com café da manhã</dd>
+        <dt>Estrutura</dt><dd>Piscina, bar e jardim</dd>
+        <dt>Seguro</dt><dd>Assist Card Plano BR 15</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="callout warn reveal"><span class="e">⚠️</span><div>O contrato <b>não mostra traslado</b> entre o aeroporto e o hotel. Liguem na Azul Viagens (4003-1181) antes de ir. Alterar ou cancelar o pacote custa R$ 1.234 de penalidade.</div></div>
+
+  <div class="card reveal" style="margin-top:16px">
+    <h3><span class="ic" style="background:var(--leaf-soft)">🧭</span>Como a região funciona</h3>
+    <div class="regions">
+      <div class="region c-sea"><b>Porto Seguro</b><div class="dist">onde fica o hotel</div><p>Cidade Histórica, Passarela do Álcool e a orla norte, que é a parte mais cheia e festeira.</p><span class="fit">Na dose certa</span></div>
+      <div class="region c-coral"><b>Arraial d'Ajuda</b><div class="dist">depois da balsa · 15 min</div><p>Rua do Mucugê, Beco das Cores e o público mais diverso da região.</p><span class="fit">♥ A cara de vocês</span></div>
+      <div class="region c-gold"><b>Trancoso</b><div class="dist">depois da balsa · ~40 min</div><p>O Quadrado, praias calmas e um clima elegante.</p><span class="fit">Ir em dia de semana</span></div>
+      <div class="region c-leaf"><b>Caraíva</b><div class="dist">depois da balsa · ~2 h</div><p>Vila rústica sem carro, praias quase desertas.</p><span class="fit">Só dormindo lá</span></div>
+    </div>
+    <div class="callout info"><span class="e">⛴️</span><div>A balsa funciona <b>24h</b>. Custa cerca de R$ 5,40 por pessoa na ida e é <b>grátis</b> para pedestre na volta.</div></div>
+  </div>
+</section>
+
+<!-- ROTEIRO -->
+<section id="roteiro">
+  <div class="sec-head reveal">
+    <div class="eyebrow">Dia a dia</div>
+    <h2>O roteiro</h2>
+    <p>O fim de semana tem duas versões. Escolham aqui e o roteiro muda:</p>
+  </div>
+  <div class="toggle">
+    <span class="pill"></span>
+    <button id="bA" class="on" onclick="setPlan('A')">Plano A<small>sempre no hotel</small></button>
+    <button id="bB" onclick="setPlan('B')">Plano B<small>1 noite em Caraíva</small></button>
+  </div>
+
+  <!-- 7 -->
+  <article class="day c-sea reveal" id="d7">
+    <div class="day-head">
+      <div class="date"><span class="w">seg</span><span class="n">7</span><span class="m">dez</span></div>
+      <div class="t"><div class="where">Chegada · Porto Seguro</div>
+        <h3>Pôr do sol na Cidade Histórica</h3>
+        <div class="sub">Dia curto. Vocês acordaram às 4h.</div>
+        <div class="tags"><span class="tag">📸 fotos</span><span class="tag">🏛️ cultura</span><span class="tag">🍲 baiana</span></div></div>
+    </div>
+    <ol class="tl">
+      <li><span class="h">07:20–12:55</span><span class="tx"><b>Espera em Viracopos.</b> Almocem com calma no aeroporto e descansem. Se quiserem esticar as pernas, dá pra ir de Uber a um shopping de Campinas (uns 30 min) e voltar até as 11h30. Antes, confirmem no check-in em Prudente que a mala segue direto até Porto Seguro.</span></li>
+      <li><span class="h">15:00</span><span class="tx">Chegam em Porto Seguro. Uber ou traslado até o hotel, check-in e banho.</span></li>
+      <li class="hl"><span class="h">16:45</span><span class="tx"><b>Cidade Histórica e Marco do Descobrimento:</b> casario colonial, igrejas e mirante com vista pra orla. É a primeira foto juntos da viagem.</span></li>
+      <li><span class="h">19:30</span><span class="tx">Jantar leve de comida baiana: acarajé e cocada na Cidade Histórica, ou uma moqueca simples perto do hotel. Durmam cedo.</span></li>
+    </ol>
+  </article>
+
+  <!-- 8 -->
+  <article class="day c-sea reveal" id="d8">
+    <div class="day-head">
+      <div class="date"><span class="w">ter</span><span class="n">8</span><span class="m">dez</span></div>
+      <div class="t"><div class="where">Mar aberto · Porto Seguro</div>
+        <h3>Piscinas naturais do Recife de Fora</h3>
+        <div class="sub">A única manhã cedo da viagem, e vale a pena.</div>
+        <div class="tags"><span class="tag">🤿 snorkel</span><span class="tag">🌊 mar</span><span class="tag">🛍️ artesanato</span></div></div>
+    </div>
+    <ol class="tl">
+      <li class="hl"><span class="h">manhã</span><span class="tx"><b>Escuna até o Recife de Fora</b> (umas 4h, 45 min de barco). Snorkel em água cristalina. O passeio depende da maré e a lua nova perto do dia 9 ajuda. O parque tem limite de visitantes por dia: <b>reservem antes</b> e confirmem o horário na véspera.</span></li>
+      <li><span class="h">almoço</span><span class="tx">Peixe ou camarão em barraca pé na areia perto do píer.</span></li>
+      <li><span class="h">tarde</span><span class="tx">Piscina do hotel, cochilo e série no quarto.</span></li>
+      <li><span class="h">noite</span><span class="tx"><b>Passarela do Álcool, rapidinho:</b> artesanato, um "capeta" (drink típico) e crepe. Dá pra conhecer sem virar a noite.</span></li>
+    </ol>
+    <div class="alt">🔁 <b>Se a maré não ajudar no dia 8:</b> troquem com o dia 9. A maré viva vale para os dois dias.</div>
+  </article>
+
+  <!-- 9 -->
+  <article class="day c-coral reveal" id="d9">
+    <div class="day-head">
+      <div class="date"><span class="w">qua</span><span class="n">9</span><span class="m">dez</span></div>
+      <div class="t"><div class="where">Arraial d'Ajuda</div>
+        <h3>Beach club, Beco das Cores e sushi</h3>
+        <div class="sub">Acordar tarde. Dia "a cara de vocês".</div>
+        <div class="tags"><span class="tag">🏖️ beach club</span><span class="tag">📸 vila charmosa</span><span class="tag">🍣 sushi</span><span class="tag">🎶 MPB</span></div></div>
+    </div>
+    <ol class="tl">
+      <li><span class="h">10:30</span><span class="tx">Café sem pressa, Uber até a balsa e travessia (uns 15 min). Do outro lado, Uber ou van até Arraial.</span></li>
+      <li><span class="h">12:00</span><span class="tx"><b>Praia de Pitinga</b> num beach club: espreguiçadeira, drink e almoço de frutos do mar com o pé na areia.</span></li>
+      <li class="hl"><span class="h">16:30</span><span class="tx"><b>Beco das Cores e Rua do Mucugê</b> na hora dourada: fotos, lojinhas, café e sorvete. Passem no mirante da Igreja N. Sra. d'Ajuda.</span></li>
+      <li><span class="h">20:00</span><span class="tx"><b>Jantar no Takeshi Sushi</b> (Beco das Cores), o japonês mais tradicional da vila.</span></li>
+      <li><span class="h">22:00</span><span class="tx">Bar com MPB ou voz e violão no Mucugê. O <b>Xaxá Grill</b> tem música ao vivo e mesas na rua. Voltem de Uber e balsa, que funciona a noite toda.</span></li>
+    </ol>
+  </article>
+
+  <!-- 10 -->
+  <article class="day c-gold reveal" id="d10">
+    <div class="day-head">
+      <div class="date"><span class="w">qui</span><span class="n">10</span><span class="m">dez</span></div>
+      <div class="t"><div class="where">Trancoso</div>
+        <h3>Praia vazia, ensaio no Quadrado e jantar romântico 💛</h3>
+        <div class="sub">Quinta-feira: o Quadrado mais tranquilo e sem ostentação.</div>
+        <div class="tags"><span class="tag">🏝️ praia deserta</span><span class="tag">📷 ensaio</span><span class="tag">🕯️ jantar especial</span></div></div>
+    </div>
+    <ol class="tl">
+      <li><span class="h">10:30</span><span class="tx">Balsa e Uber até Trancoso (uns 40 min do outro lado).</span></li>
+      <li><span class="h">12:00</span><span class="tx"><b>Praia dos Coqueiros</b> ou <b>Rio da Barra</b>, as mais calmas, com almoço em barraca. Se der vontade de luxo, passem um tempo num beach club da Praia dos Nativos.</span></li>
+      <li class="hl"><span class="h">16:30</span><span class="tx"><b>Ensaio de fotos do casal</b> no Quadrado e na Igreja de São João Batista, com o mar ao fundo (combinar antes com um fotógrafo local).</span></li>
+      <li><span class="h">17:30</span><span class="tx">Pôr do sol no Quadrado. As luzinhas acendem e as casinhas viram restaurante.</span></li>
+      <li class="hl"><span class="h">20:00</span><span class="tx"><b>Jantar romântico.</b> O mais especial é o <b>Uxuá Casa Hotel</b>, com mesas em quiosques no alto da falésia (caro, reservar). O mais em conta é um restaurante no Quadrado com mesa no gramado.</span></li>
+      <li><span class="h">23:00</span><span class="tx">Uber de volta até a balsa e travessia.</span></li>
+    </ol>
+  </article>
+
+  <!-- 11 -->
+  <article class="day c-leaf reveal" id="d11">
+    <div class="day-head">
+      <div class="date"><span class="w">sex</span><span class="n">11</span><span class="m">dez</span></div>
+      <div class="t"><div class="where">Cultura e descanso</div>
+        <h3>Cultura Pataxó e bem-estar</h3>
+        <div class="sub">Meio dia de passeio e meio dia de nada.</div>
+        <div class="tags"><span class="tag">🪶 cultura local</span><span class="tag">💆 massagem</span><span class="tag">🎧 eletrônica?</span></div></div>
+    </div>
+    <ol class="tl">
+      <li class="hl"><span class="h">manhã/tarde</span><span class="tx"><b>Reserva Pataxó da Jaqueira</b> (12 km, umas 3h com busca no hotel). Conversa sobre a cultura, ritual com canto e dança, peixe assado na folha e ervas medicinais. <b>Comprem o artesanato aqui</b>, porque o dinheiro vai direto pra comunidade. Escolham o horário mais tarde que a agência oferecer.</span></li>
+      <li><span class="h">tarde</span><span class="tx"><b>Massagem para o casal</b>: spa de hotel em Arraial que aceite day use (o Kûara tem spa) ou terapeuta que atenda no hotel. Depois, piscina.</span></li>
+      <li><span class="h">noite</span><span class="tx onlyA">Livre: série no quarto com petiscos, ou <b>festa eletrônica ou luau</b> se tiver um bom no dia (olhem o Instagram dos beach clubs de Arraial e Trancoso nesta semana).</span><span class="tx onlyB">Noite tranquila e cedo. Amanhã tem estrada até Caraíva.</span></li>
+    </ol>
+  </article>
+
+  <!-- 12 -->
+  <article class="day reveal" id="d12">
+    <div class="day-head onlyA c-coral">
+      <div class="date"><span class="w">sáb</span><span class="n">12</span><span class="m">dez</span></div>
+      <div class="t"><div class="where">Arraial d'Ajuda · longe da muvuca</div>
+        <h3>Falésias e praias desertas</h3>
+        <div class="sub">O dia afastado, sem trocar de hotel.</div>
+        <div class="tags"><span class="tag">🏝️ praia deserta</span><span class="tag">🦐 frutos do mar</span><span class="tag">🌅 pôr do sol</span></div></div>
+    </div>
+    <ol class="tl onlyA c-coral">
+      <li class="hl"><span class="h">10:30</span><span class="tx">Balsa e Uber até a <b>Praia do Taípe</b>: falésias coloridas e pouca gente. Caminhem pela areia até onde der vontade.</span></li>
+      <li><span class="h">14:00</span><span class="tx">Almoço tardio no <b>Paulo Pescador</b> (Arraial, frutos do mar, desde 1983).</span></li>
+      <li><span class="h">17:00</span><span class="tx">Pôr do sol no mirante da igreja de Arraial. Depois, café ou sorvete no Mucugê.</span></li>
+      <li><span class="h">noite</span><span class="tx">Bar com MPB no Mucugê, ou a festa de DJ que vocês tiverem achado.</span></li>
+    </ol>
+
+    <div class="day-head onlyB c-leaf">
+      <div class="date"><span class="w">sáb</span><span class="n">12</span><span class="m">dez</span></div>
+      <div class="t"><div class="where">Caraíva · longe da muvuca</div>
+        <h3>Rumo a Caraíva 🛶</h3>
+        <div class="sub">O dia afastado, com dormida na vila.</div>
+        <div class="tags"><span class="tag">🏝️ praia deserta</span><span class="tag">🛶 canoa</span><span class="tag">🌅 rio e mar</span></div></div>
+    </div>
+    <ol class="tl onlyB c-leaf">
+      <li><span class="h">09:30</span><span class="tx">Saída leve (mochila só com 1 noite, o resto fica no hotel). Balsa e <b>van para Caraíva</b> (uns R$ 50 por pessoa, umas 2h). A van sai quando enche, então confirmem o horário com a cooperativa na véspera.</span></li>
+      <li><span class="h">12:30</span><span class="tx">Travessia do rio de canoa até a vila, check-in na pousada e almoço.</span></li>
+      <li><span class="h">tarde</span><span class="tx">Praia de Caraíva, quase vazia, e banho de rio.</span></li>
+      <li class="hl"><span class="h">17:15</span><span class="tx"><b>Pôr do sol no encontro do rio com o mar</b>, talvez a foto mais bonita da viagem.</span></li>
+      <li><span class="h">noite</span><span class="tx">Jantar na vila iluminada, sem carro e com ruas de areia. Ela é rústica, mas não é balada hippie: dá pra escolher um restaurante calmo.</span></li>
+    </ol>
+  </article>
+
+  <!-- 13 -->
+  <article class="day reveal" id="d13">
+    <div class="day-head onlyA c-sea">
+      <div class="date"><span class="w">dom</span><span class="n">13</span><span class="m">dez</span></div>
+      <div class="t"><div class="where">Última noite · Porto Seguro</div>
+        <h3>Coroa Alta ou preguiça, e despedida</h3>
+        <div class="sub">Escolham pelo cansaço e pela grana.</div>
+        <div class="tags"><span class="tag">⛵ escuna</span><span class="tag">🛍️ lembranças</span><span class="tag">🥂 despedida</span></div></div>
+    </div>
+    <ol class="tl onlyA c-sea">
+      <li><span class="h">manhã</span><span class="tx"><b>Opção 1:</b> escuna até a <b>Coroa Alta</b> (banco de areia em Santa Cruz Cabrália). <b>Opção 2:</b> manhã de preguiça na piscina.</span></li>
+      <li><span class="h">tarde</span><span class="tx">Compras de lembranças na Cidade Histórica e na Passarela. Arrumem a mala com calma.</span></li>
+      <li class="hl"><span class="h">noite</span><span class="tx"><b>Jantar de despedida:</b> moqueca de camarão ou repetir o sushi preferido. Depois, um último drink olhando o mar.</span></li>
+    </ol>
+
+    <div class="day-head onlyB c-leaf">
+      <div class="date"><span class="w">dom</span><span class="n">13</span><span class="m">dez</span></div>
+      <div class="t"><div class="where">Caraíva → Porto Seguro</div>
+        <h3>Praia do Satu e volta</h3>
+        <div class="sub">Última noite.</div>
+        <div class="tags"><span class="tag">🏝️ praia deserta</span><span class="tag">🥂 despedida</span></div></div>
+    </div>
+    <ol class="tl onlyB c-leaf">
+      <li class="hl"><span class="h">manhã</span><span class="tx">Caminhada ou barquinho até a <b>Praia do Satu</b>, praticamente deserta. Último banho de mar em Caraíva.</span></li>
+      <li><span class="h">13:00</span><span class="tx">Almoço e van de volta (umas 2h), com balsa no fim.</span></li>
+      <li><span class="h">17:00</span><span class="tx">Chegam ao hotel, tomam banho e arrumam a mala.</span></li>
+      <li><span class="h">noite</span><span class="tx">Jantar de despedida simples em Porto Seguro: moqueca ou acarajé, e um último drink.</span></li>
+    </ol>
+  </article>
+
+  <!-- 14 -->
+  <article class="day c-sea reveal" id="d14">
+    <div class="day-head">
+      <div class="date"><span class="w">seg</span><span class="n">14</span><span class="m">dez</span></div>
+      <div class="t"><div class="where">Partida</div>
+        <h3>Volta pra casa</h3>
+        <div class="sub">Voo às 13:00, chegam em Prudente às 15:20.</div></div>
+    </div>
+    <ol class="tl">
+      <li><span class="h">08:30</span><span class="tx">Último café da manhã do hotel, sem pressa.</span></li>
+      <li><span class="h">10:30</span><span class="tx">Check-out e Uber ou traslado até o aeroporto (é perto do centro).</span></li>
+      <li class="hl"><span class="h">13:00</span><span class="tx">Decolagem. ✈️</span></li>
+    </ol>
+  </article>
+
+  <div class="callout info reveal"><span class="e">🔁</span><div><b>Trocas fáceis:</b> a ordem dos dias 9, 10 e 11 pode ser mexida conforme o clima. Só mantenham Trancoso num <b>dia de semana</b> e o Recife de Fora no <b>dia 8 ou 9</b>, por causa da maré.</div></div>
+</section>
+
+<!-- ORÇAMENTO -->
+<section id="grana">
+  <div class="sec-head reveal">
+    <div class="eyebrow">Quanto custa</div>
+    <h2>Orçamento do casal</h2>
+    <p>Valores estimados. Os guias divergem e nenhum preço de 2026 foi confirmado.</p>
+  </div>
+  <div class="card reveal">
+    <div class="budget-row head"><span>Item</span><span class="n">Plano A</span><span class="n">Plano B</span></div>
+    <div class="budget-row"><span>🤿 Recife de Fora</span><span class="n">300–550</span><span class="n">300–550</span></div>
+    <div class="budget-row"><span>🪶 Reserva Pataxó da Jaqueira</span><span class="n">250–450</span><span class="n">250–450</span></div>
+    <div class="budget-row"><span>⛵ Coroa Alta <small style="color:var(--muted)">(opcional)</small></span><span class="n">0–450</span><span class="n">—</span></div>
+    <div class="budget-row"><span>🛶 Noite em Caraíva</span><span class="n">—</span><span class="n">400–700</span></div>
+    <div class="budget-row"><span>🚕 Uber, balsa e vans</span><span class="n">400</span><span class="n">500</span></div>
+    <div class="budget-row"><span>🍤 Comida do dia a dia</span><span class="n">900</span><span class="n">900</span></div>
+    <div class="budget-row"><span>🍣 Jantar no Takeshi</span><span class="n">200–300</span><span class="n">200–300</span></div>
+    <div class="budget-row total"><span>Total essencial (R$)</span><span class="n">2.050–3.050</span><span class="n">2.550–3.400</span></div>
+
+    <div class="meter">
+      <div class="lbl"><span>Plano A</span><span>R$ 2.050 – 3.050</span></div>
+      <div class="bar"><div class="rng" style="left:41%;width:20%;background:var(--sea)"></div><div class="cap" style="left:60%"><span>R$ 3 mil</span></div></div>
+      <div class="lbl"><span>Plano B</span><span>R$ 2.550 – 3.400</span></div>
+      <div class="bar"><div class="rng" style="left:51%;width:17%;background:var(--coral)"></div><div class="cap" style="left:60%"></div></div>
+      <div class="lbl" style="margin-top:-8px"><span>R$ 0</span><span>R$ 5.000</span></div>
+    </div>
+
+    <div class="eyebrow" style="margin-top:24px">Extras que vocês marcaram</div>
+    <div class="extras">
+      <div class="extra"><div class="e">🕯️</div><b>Jantar romântico</b><span>Quadrado R$ 350–500 · Uxuá R$ 700+</span></div>
+      <div class="extra"><div class="e">📷</div><b>Ensaio do casal (1h)</b><span>R$ 400–900</span></div>
+      <div class="extra"><div class="e">💆</div><b>Massagem para o casal</b><span>R$ 350–600</span></div>
+      <div class="extra"><div class="e">🛍️</div><b>Artesanato</b><span>à vontade</span></div>
+    </div>
+    <div class="callout warn"><span class="e">💡</span><div>Os <b>R$ 3.000 cobrem o essencial do Plano A mais um extra</b>. Para ter o Plano B com jantar romântico e ensaio, contem com uns R$ 4.000, ou cortem a Coroa Alta e troquem o Uxuá pelo Quadrado.</div></div>
+  </div>
+</section>
+
+<!-- MATCH -->
+<section id="match">
+  <div class="sec-head reveal">
+    <div class="eyebrow">Pra decidir juntos</div>
+    <h2>Match do casal 💞</h2>
+    <p>Cada um toca na própria bolinha nas experiências que mais quer. O que os dois marcarem vira <b>match</b> e é prioridade. Fica salvo neste navegador.</p>
+  </div>
+  <div class="card reveal">
+    <div class="match-top">
+      <div class="legend"><span><i style="background:var(--sea)"></i>Eu</span><span><i style="background:var(--coral)"></i>Você</span></div>
+      <div class="score"><span id="mcount">0</span> matches</div>
+    </div>
+    <div class="mgrid" id="mgrid"></div>
+  </div>
+</section>
+
+<!-- PENDÊNCIAS -->
+<section id="todo">
+  <div class="sec-head reveal">
+    <div class="eyebrow">Antes de embarcar</div>
+    <h2>Pendências</h2>
+  </div>
+  <div class="card reveal">
+    <div class="progress"><div class="track"><div class="fill" id="pfill"></div></div><div class="pct" id="ppct">0%</div></div>
+    <div class="todo" id="todoList"></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head reveal">
+    <div class="eyebrow">Pelo perfil de vocês</div>
+    <h2>O que evitar</h2>
+  </div>
+  <div class="card reveal">
+    <div class="avoid">
+      <div><span class="x">✕</span><span>Os complexos de barraca gigantes da orla norte de Porto Seguro: som alto, camarote e clima "hétero top".</span></div>
+      <div><span class="x">✕</span><span>O Quadrado de Trancoso em sábado de alta temporada: cheio e com mesas de turma.</span></div>
+      <div><span class="x">✕</span><span>City tour de ônibus lotado: quase tudo dá pra fazer sozinhos, de Uber e balsa.</span></div>
+    </div>
+    <div class="callout info"><span class="e">🏳️‍🌈</span><div>Não achei bares LGBT-friendly com recomendação recente e confiável. <b>Arraial</b> costuma ter o público mais diverso. Lá perto da data, olhem as avaliações recentes no Google e no Instagram.</div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="sign">Boa viagem, vocês dois. 🌅</div>
+  <div class="src">
+    <a href="https://guia.melhoresdestinos.com.br/parque-marinho-de-recife-de-fora-52-799-l.html">Melhores Destinos · Recife de Fora</a>
+    <a href="https://guia.melhoresdestinos.com.br/passeios-porto-seguro-52-284-p.html">Melhores Destinos · passeios</a>
+    <a href="https://www.buenasdicas.com/como-chegar-caraiva-9588/">Buenas Dicas · Caraíva</a>
+    <a href="https://plusdin.com.br/economizar-em-porto-seguro/">Plusdin · balsa 2026</a>
+    <a href="https://www.viajenaviagem.com/destino/arraial-dajuda/onde-comer-arraial-dajuda">Viaje na Viagem · Arraial</a>
+    <a href="https://www.viajenaviagem.com/destino/trancoso/onde-comer">Viaje na Viagem · Trancoso</a>
+    <a href="https://civitatis.com/en/porto-seguro/pataxo-jaqueira-excursion">Civitatis · Jaqueira</a>
+    <a href="https://www.essemundoenosso.com.br/?p=34071">Esse Mundo é Nosso · Jaqueira</a>
+    <a href="https://www.expedia.ie/Arraial-DAjuda-Porto-Seguro-Hotels-LGBT-Friendly-Hotel.0-n6261330-0-tLGBTFriendlyHotel.Travel-Guide-Filter-Hotels">Expedia · Arraial LGBT-friendly</a>
+  </div>
+  <div>Horários, preços e funcionamento devem ser confirmados perto da data. Montado em 02/12/2026.</div>
+</footer>
+</main>
+
+<script>
+  /* plano A/B */
+  function setPlan(p){
+    document.body.className = 'plan' + p;
+    document.getElementById('bA').classList.toggle('on', p==='A');
+    document.getElementById('bB').classList.toggle('on', p==='B');
+    try{ localStorage.setItem('ps_plan', p); }catch(e){}
+  }
+  try{ var sp = localStorage.getItem('ps_plan'); if(sp) setPlan(sp); }catch(e){}
+
+  /* contagem regressiva */
+  (function(){
+    var trip = new Date(2026,11,7), end = new Date(2026,11,14,23,59), now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var d = Math.round((trip - today)/86400000), el = document.getElementById('cd');
+    if(d > 1) el.textContent = 'Faltam ' + d + ' dias';
+    else if(d === 1) el.textContent = 'É amanhã!';
+    else if(d === 0) el.textContent = 'É hoje! Boa viagem';
+    else if(now <= end) el.textContent = 'Dia ' + (1 - d) + ' de 8, aproveitem';
+    else el.textContent = 'Foi incrível ♥';
+  })();
+
+  /* estado salvo */
+  var KEY = 'ps_state_v2';
+  var state = {}; try{ state = JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){}
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+  /* match */
+  var matchItems = [
+    ['🤿','Piscinas naturais do Recife de Fora'],['🏖️','Beach club em Pitinga'],['🎨','Beco das Cores e Mucugê'],
+    ['🍣','Sushi no Takeshi'],['🌅','Pôr do sol no Quadrado'],['🕯️','Jantar no Uxuá (falésia)'],
+    ['📷','Ensaio de fotos do casal'],['🪶','Reserva Pataxó da Jaqueira'],['💆','Massagem para o casal'],
+    ['🛶','Noite em Caraíva'],['🏝️','Falésias do Taípe'],['🎧','Festa eletrônica ou luau'],
+    ['🎶','Bar com MPB no Mucugê'],['⛵','Coroa Alta'],['🏛️','Cidade Histórica'],['🍹','Passarela do Álcool']
+  ];
+  var mg = document.getElementById('mgrid');
+  matchItems.forEach(function(it, i){
+    var c = document.createElement('div'); c.className='mcard';
+    c.innerHTML = '<span class="em">'+it[0]+'</span><span class="nm">'+it[1]+'</span>';
+    [['a','Eu'],['b','Você']].forEach(function(w){
+      var b = document.createElement('button'); b.className='hbtn '+w[0]; b.type='button';
+      b.textContent = '♥'; b.title = w[1]; b.setAttribute('aria-label', w[1] + ': ' + it[1]);
+      var k='m'+i+w[0];
+      b.onclick = function(){ state[k]=!state[k]; save(); paintMatch(); };
+      c.appendChild(b);
+    });
+    mg.appendChild(c);
+  });
+  function paintMatch(){
+    var n=0;
+    mg.querySelectorAll('.mcard').forEach(function(c,i){
+      var a=!!state['m'+i+'a'], b=!!state['m'+i+'b'];
+      c.querySelector('.hbtn.a').classList.toggle('on',a);
+      c.querySelector('.hbtn.b').classList.toggle('on',b);
+      c.classList.toggle('both',a&&b); if(a&&b) n++;
+    });
+    document.getElementById('mcount').textContent=n;
+  }
+  paintMatch();
+
+  /* pendências */
+  var todos = [
+    ['Ligar na Azul Viagens (4003-1181): o traslado aeroporto–hotel está incluso?','esta semana'],
+    ['Reservar o Recife de Fora para o dia 8 (ou 9)','esta semana · confirmar horário pela maré'],
+    ['Reservar a visita à Reserva Pataxó da Jaqueira','dia 11 · horário mais tarde'],
+    ['Decidir: Plano A ou Plano B (Caraíva)?','se for B, reservar a pousada'],
+    ['Reservar o jantar romântico','dia 10 · Uxuá ou Quadrado'],
+    ['Achar e combinar o fotógrafo do ensaio','dia 10 · 16h30 no Quadrado'],
+    ['Ver day use de spa ou massagem','dia 11 à tarde'],
+    ['Olhar o Instagram dos beach clubs: tem festa eletrônica ou luau?','dias 11 ou 12'],
+    ['Confirmar que a mala vai direto até Porto Seguro','no check-in em Prudente'],
+    ['Mala: protetor, roupa para o ensaio, chinelo, máscara de snorkel','']
+  ];
+  var tl = document.getElementById('todoList');
+  todos.forEach(function(t,i){
+    var l = document.createElement('label');
+    var cb = document.createElement('input'); cb.type='checkbox'; cb.checked=!!state['t'+i];
+    cb.onchange=function(){ state['t'+i]=cb.checked; save(); paintTodo(); };
+    var s = document.createElement('span'); s.textContent=t[0];
+    if(t[1]){ var w=document.createElement('span'); w.className='when'; w.textContent=t[1]; s.appendChild(w); }
+    l.appendChild(cb); l.appendChild(s); tl.appendChild(l);
+  });
+  function paintTodo(){
+    var done=0; todos.forEach(function(_,i){ if(state['t'+i]) done++; });
+    var p=Math.round(done/todos.length*100);
+    document.getElementById('pfill').style.width=p+'%';
+    document.getElementById('ppct').textContent=done+'/'+todos.length;
+  }
+  paintTodo();
+
+  /* nav ativo + sombra */
+  var nav=document.getElementById('nav'), links=[].slice.call(nav.querySelectorAll('a'));
+  var targets=links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onScroll(){
+    nav.classList.toggle('stuck', nav.getBoundingClientRect().top<=0);
+    var cur=0; targets.forEach(function(t,i){ if(t && t.getBoundingClientRect().top < 140) cur=i; });
+    links.forEach(function(a,i){ a.classList.toggle('active', i===cur); });
+    var act=links[cur]; if(act && act.classList.contains('active')){
+      var w=nav.firstElementChild, r=act.offsetLeft-w.clientWidth/2+act.clientWidth/2;
+      if(Math.abs(w.scrollLeft-r)>40) w.scrollTo({left:r,behavior:'smooth'});
+    }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  /* animação de entrada */
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); },{rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  } else { document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); }); }
+</script>
+</body>
+</html>
