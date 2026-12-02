@@ -77,7 +77,7 @@
   .flight .time{font-size:13px;color:var(--muted)}
   .flight .mid{text-align:center;font-size:12px;color:var(--muted)}
   .flight .mid .line{display:block;width:70px;height:1px;background:var(--line);margin:6px auto;position:relative}
-  .flight .mid .line:after{content:"✈";position:absolute;left:50%;top:-9px;transform:translateX(-50%);background:var(--paper);padding:0 4px;color:var(--sea);font-size:12px}
+  .flight .mid .line:after{content:"";position:absolute;left:50%;top:-3px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--sea)}
   .flight .r{text-align:right}
   .leg-title{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--coral);margin-top:14px}
 
@@ -183,7 +183,7 @@
   .hbtn.a.on{background:var(--sea);border-color:var(--sea);color:#fff}
   .hbtn.b.on{background:var(--coral);border-color:var(--coral);color:#fff}
   .mcard.both{border-color:var(--coral);background:linear-gradient(135deg,#fff 0%,var(--coral-soft) 100%);box-shadow:0 6px 18px -10px rgba(226,112,74,.6)}
-  .mcard.both:after{content:"match ♥";position:absolute;top:-9px;right:12px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--coral);color:#fff;padding:2px 8px;border-radius:999px}
+  .mcard.both:after{content:"match";position:absolute;top:-9px;right:12px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--coral);color:#fff;padding:2px 8px;border-radius:999px}
 
   /* ---------- TODO ---------- */
   .progress{display:flex;align-items:center;gap:12px;margin-bottom:10px}
@@ -327,7 +327,7 @@
     <div class="stat"><div class="v">7</div><div class="l">noites no Casa Blanca</div></div>
     <div class="stat"><div class="v">6</div><div class="l">dias inteiros pra aproveitar</div></div>
     <div class="stat"><div class="v">~R$ 3 mil</div><div class="l">pra gastar lá</div></div>
-    <div class="stat"><div class="v">🌑 9/12</div><div class="l">lua nova: maré boa</div></div>
+    <div class="stat"><div class="v">9/12</div><div class="l">lua nova: maré boa</div></div>
   </div>
 </div>
 
@@ -346,7 +346,7 @@
 
   <div class="grid2">
     <div class="card reveal">
-      <h3><span class="ic" style="background:var(--sea-soft)">✈️</span>Voos Azul</h3>
+      <h3>Voos Azul</h3>
       <div class="leg-title">Ida · seg 07/12</div>
       <div class="flight">
         <div><div class="code">PPB</div><div class="time">05:55</div></div>
@@ -367,7 +367,7 @@
     </div>
 
     <div class="card reveal">
-      <h3><span class="ic" style="background:var(--coral-soft)">🏨</span>Hospedagem</h3>
+      <h3>Hospedagem</h3>
       <dl class="kv">
         <dt>Hotel</dt><dd><b>Casa Blanca Porto Seguro</b></dd>
         <dt>Endereço</dt><dd>R. da Consolação, 282<br>Areião, Cidade Baixa</dd>
@@ -378,16 +378,16 @@
     </div>
   </div>
 
-  <div class="callout warn reveal"><span class="e">⚠️</span><div>O contrato <b>não mostra traslado</b> entre o aeroporto e o hotel. Liguem na Azul Viagens (4003-1181) antes de ir. Alterar ou cancelar o pacote custa R$ 1.234 de penalidade.</div></div>
+  <div class="callout warn reveal"><div>O contrato <b>não mostra traslado</b> entre o aeroporto e o hotel. Liguem na Azul Viagens (4003-1181) antes de ir. Alterar ou cancelar o pacote custa R$ 1.234 de penalidade.</div></div>
 
   <div class="card reveal" style="margin-top:16px">
-    <h3><span class="ic" style="background:var(--leaf-soft)">🧭</span>Como a região funciona</h3>
+    <h3>Como a região funciona</h3>
     <div class="regions">
       <div class="region c-sea"><b>Porto Seguro</b><div class="dist">onde fica o hotel</div><p>Cidade Histórica, Passarela do Álcool e a orla norte, que é a parte mais cheia e festeira.</p><span class="fit">Na dose certa</span></div>
-      <div class="region c-coral"><b>Arraial d'Ajuda</b><div class="dist">depois da balsa · 15 min</div><p>Rua do Mucugê, Beco das Cores e o público mais diverso da região.</p><span class="fit">♥ A cara de vocês</span></div>
+      <div class="region c-coral"><b>Arraial d'Ajuda</b><div class="dist">depois da balsa · 15 min</div><p>Rua do Mucugê, Beco das Cores e o público mais diverso da região.</p><span class="fit">A cara de vocês</span></div>
       <div class="region c-gold"><b>Trancoso</b><div class="dist">depois da balsa · ~40 min</div><p>O Quadrado, praias calmas e um clima elegante.</p><span class="fit">Ir em dia de semana</span></div>
     </div>
-    <div class="callout info"><span class="e">⛴️</span><div>A balsa funciona <b>24h</b>. Custa cerca de R$ 5,40 por pessoa na ida e é <b>grátis</b> para pedestre na volta.</div></div>
+    <div class="callout info"><div>A balsa funciona <b>24h</b>. Custa cerca de R$ 5,40 por pessoa na ida e é <b>grátis</b> para pedestre na volta.</div></div>
   </div>
 </section>
 
@@ -410,157 +410,157 @@
   </div>
   <div class="g-grid" id="gGrid">
       <article class="g-card c-sea" data-cat="porto">
-        <div class="g-top"><span class="g-em">🏛️</span><div><div class="g-where">Porto Seguro · centro, no alto</div><h3>Cidade Histórica e Marco do Descobrimento</h3></div></div>
+        <div class="g-top"><div><div class="g-where">Porto Seguro · centro, no alto</div><h3>Cidade Histórica e Marco do Descobrimento</h3></div></div>
         <p class="g-o">Fica no alto de uma colina sobre o centro. Tem casario colonial, igrejas antigas e o Marco do Descobrimento, um marco de pedra colocado pelos portugueses. É um dos núcleos urbanos mais antigos do Brasil, com um mirante de onde se vê a orla e o mar.</p>
-        <div class="g-why"><span>💞</span><span>Cultura e fotos sem esforço, a poucos minutos do hotel.</span></div>
+        <div class="g-why"><span>Cultura e fotos sem esforço, a poucos minutos do hotel.</span></div>
         <dl class="g-meta"><dt>Dica</dt><dd>Vão no fim da tarde, quando o sol está mais fraco e a luz é melhor pra foto. À noite fica iluminado e também é bonito.</dd><dt>Custo</dt><dd>Grátis (só o Uber)</dd></dl>
         <div class="g-days">No roteiro: <a href="#d13">Dom 13</a></div>
       </article>
       <article class="g-card c-sea" data-cat="porto">
-        <div class="g-top"><span class="g-em">🍹</span><div><div class="g-where">Porto Seguro · centro, na beira do rio</div><h3>Passarela do Álcool</h3></div></div>
+        <div class="g-top"><div><div class="g-where">Porto Seguro · centro, na beira do rio</div><h3>Passarela do Álcool</h3></div></div>
         <p class="g-o">Rua de pedestres no centro com barracas de artesanato, crepe e drinks. O drink famoso é o capeta: vodka ou cachaça com leite condensado, guaraná em pó e canela.</p>
-        <div class="g-why"><span>💞</span><span>Dá pra sentir o clima da cidade e comprar lembranças sem entrar no rolê de camarote.</span></div>
+        <div class="g-why"><span>Dá pra sentir o clima da cidade e comprar lembranças sem entrar no rolê de camarote.</span></div>
         <dl class="g-meta"><dt>Dica</dt><dd>Vão depois das 20h, quando tudo está aberto. O capeta é doce e forte, então bebam devagar.</dd><dt>Custo</dt><dd>Barato</dd></dl>
         <div class="g-days">No roteiro: <a href="#d8">Ter 8</a> <a href="#d13">Dom 13</a></div>
       </article>
       <article class="g-card c-sea" data-cat="porto">
-        <div class="g-top"><span class="g-em">🏖️</span><div><div class="g-where">Porto Seguro</div><h3>Praias da orla</h3></div></div>
+        <div class="g-top"><div><div class="g-where">Porto Seguro</div><h3>Praias da orla</h3></div></div>
         <p class="g-o">Na maior parte da orla de Porto Seguro o mar é calmo, protegido pelos recifes, e tem barraca com cadeira, guarda-sol, água de coco e petisco.</p>
-        <div class="g-why"><span>💞</span><span>É o "pé na areia" sem deslocamento, bom pra chegada e pros dias de descanso.</span></div>
+        <div class="g-why"><span>É o "pé na areia" sem deslocamento, bom pra chegada e pros dias de descanso.</span></div>
         <dl class="g-meta"><dt>Dica</dt><dd>Em muitas barracas a cadeira é de graça pra quem consome. Perguntem antes de sentar.</dd><dt>Custo</dt><dd>Só o que consumirem</dd></dl>
         <div class="g-days">No roteiro: <a href="#d7">Seg 7</a></div>
       </article>
       <article class="g-card c-sea" data-cat="porto">
-        <div class="g-top"><span class="g-em">🔊</span><div><div class="g-where">Porto Seguro · uns 10 min do centro</div><h3>Orla norte (Taperapuã)</h3></div></div>
+        <div class="g-top"><div><div class="g-where">Porto Seguro · uns 10 min do centro</div><h3>Orla norte (Taperapuã)</h3></div></div>
         <p class="g-o">É onde ficam os complexos de barraca gigantes, com palco, show, som alto e áreas VIP. Lotam de excursão.</p>
-        <div class="g-why"><span>💞</span><span>Pelo perfil de vocês, é o que <b>evitar</b>. Vale no máximo uma passada pra conhecer.</span></div>
+        <div class="g-why"><span>Pelo perfil de vocês, é o que <b>evitar</b>. Vale no máximo uma passada pra conhecer.</span></div>
         <dl class="g-meta"><dt>Dica</dt><dd>Se forem, vão de dia e de semana, que é quando enche menos.</dd><dt>Custo</dt><dd>Consumação costuma ser cara</dd></dl>
         <div class="g-days g-no">Fora do roteiro</div>
       </article>
       <article class="g-card c-coral" data-cat="arraial">
-        <div class="g-top"><span class="g-em">⛴️</span><div><div class="g-where">Porto Seguro ↔ Arraial</div><h3>A balsa</h3></div></div>
+        <div class="g-top"><div><div class="g-where">Porto Seguro ↔ Arraial</div><h3>A balsa</h3></div></div>
         <p class="g-o">É uma balsa grande de carros e pedestres que cruza o rio em uns 15 minutos. Funciona 24h, com saídas a cada 30 minutos durante o dia. Pedestre paga uns R$ 5,40 na ida e volta de graça.</p>
-        <div class="g-why"><span>💞</span><span>É o único jeito rápido de ir a Arraial e Trancoso, e não tem nada de canoa.</span></div>
+        <div class="g-why"><span>É o único jeito rápido de ir a Arraial e Trancoso, e não tem nada de canoa.</span></div>
         <dl class="g-meta"><dt>Dica</dt><dd>Atravessem <b>a pé</b> e peguem Uber ou van do outro lado. A fila de carros, ainda mais na volta no fim de tarde, pode passar de uma hora, e a pé vocês passam direto.</dd><dt>Custo</dt><dd>~R$ 5,40 por pessoa na ida</dd></dl>
         <div class="g-days">No roteiro: <a href="#d9">Qua 9</a> <a href="#d10">Qui 10</a> <a href="#d12">Sáb 12</a></div>
       </article>
       <article class="g-card c-coral" data-cat="arraial">
-        <div class="g-top"><span class="g-em">🌺</span><div><div class="g-where">Arraial d&#x27;Ajuda · centro</div><h3>Vila e Rua do Mucugê</h3></div></div>
+        <div class="g-top"><div><div class="g-where">Arraial d&#x27;Ajuda · centro</div><h3>Vila e Rua do Mucugê</h3></div></div>
         <p class="g-o">A vila fica no alto da falésia. A Rua do Mucugê desce na direção da praia e é cheia de lojinhas, cafés, restaurantes e bares, muitos com música ao vivo à noite.</p>
-        <div class="g-why"><span>💞</span><span>Tem o público mais misturado e descontraído da região. É o lugar mais "a cara de vocês".</span></div>
+        <div class="g-why"><span>Tem o público mais misturado e descontraído da região. É o lugar mais "a cara de vocês".</span></div>
         <dl class="g-meta"><dt>Dica</dt><dd>O melhor horário é à noite. As ruas são de pedra, então vão de tênis ou sandália baixa.</dd><dt>Custo</dt><dd>Grátis pra passear</dd></dl>
         <div class="g-days">No roteiro: <a href="#d9">Qua 9</a> <a href="#d12">Sáb 12</a></div>
       </article>
       <article class="g-card c-coral" data-cat="arraial">
-        <div class="g-top"><span class="g-em">🎨</span><div><div class="g-where">Arraial d&#x27;Ajuda · ao lado do Mucugê</div><h3>Beco das Cores</h3></div></div>
+        <div class="g-top"><div><div class="g-where">Arraial d&#x27;Ajuda · ao lado do Mucugê</div><h3>Beco das Cores</h3></div></div>
         <p class="g-o">É uma galeria a céu aberto de casinhas coloridas, com lojas, café, sorveteria e restaurantes. O Takeshi Sushi fica aqui.</p>
-        <div class="g-why"><span>💞</span><span>É o cenário mais fotogênico de Arraial.</span></div>
+        <div class="g-why"><span>É o cenário mais fotogênico de Arraial.</span></div>
         <dl class="g-meta"><dt>Dica</dt><dd>Vão na hora dourada, umas 16h30. Depois das 19h, com as luzinhas acesas, fica romântico.</dd><dt>Custo</dt><dd>Grátis pra passear</dd></dl>
         <div class="g-days">No roteiro: <a href="#d9">Qua 9</a></div>
       </article>
       <article class="g-card c-coral" data-cat="arraial">
-        <div class="g-top"><span class="g-em">⛪</span><div><div class="g-where">Arraial d&#x27;Ajuda · praça da igreja</div><h3>Igreja N. Sra. d&#x27;Ajuda e mirante</h3></div></div>
+        <div class="g-top"><div><div class="g-where">Arraial d&#x27;Ajuda · praça da igreja</div><h3>Igreja N. Sra. d&#x27;Ajuda e mirante</h3></div></div>
         <p class="g-o">Igrejinha branca no alto da vila, com um mirante de onde se vê o mar e Porto Seguro do outro lado do rio.</p>
-        <div class="g-why"><span>💞</span><span>Um momento calmo, com vista bonita e foto.</span></div>
+        <div class="g-why"><span>Um momento calmo, com vista bonita e foto.</span></div>
         <dl class="g-meta"><dt>Dica</dt><dd>O céu fica colorido no fim da tarde. Daqui vocês já descem a pé pro Mucugê.</dd><dt>Custo</dt><dd>Grátis</dd></dl>
         <div class="g-days">No roteiro: <a href="#d9">Qua 9</a> <a href="#d12">Sáb 12</a></div>
       </article>
       <article class="g-card c-coral" data-cat="arraial">
-        <div class="g-top"><span class="g-em">🏝️</span><div><div class="g-where">Arraial d&#x27;Ajuda · ~5 min da vila</div><h3>Praia de Pitinga</h3></div></div>
+        <div class="g-top"><div><div class="g-where">Arraial d&#x27;Ajuda · ~5 min da vila</div><h3>Praia de Pitinga</h3></div></div>
         <p class="g-o">Praia com falésias e barracas mais arrumadas, no estilo beach club: espreguiçadeira, drink bom e música baixa.</p>
-        <div class="g-why"><span>💞</span><span>É a versão "estilosa" de praia, sem ostentação.</span></div>
+        <div class="g-why"><span>É a versão "estilosa" de praia, sem ostentação.</span></div>
         <dl class="g-meta"><dt>Dica</dt><dd>Algumas barracas cobram consumação mínima pela espreguiçadeira. Perguntem antes.</dd><dt>Custo</dt><dd>Consumação: R$ 100–200 pro casal (estimativa)</dd></dl>
         <div class="g-days">No roteiro: <a href="#d9">Qua 9</a></div>
       </article>
       <article class="g-card c-coral" data-cat="arraial">
-        <div class="g-top"><span class="g-em">🪨</span><div><div class="g-where">Entre Arraial e Trancoso</div><h3>Praia do Taípe</h3></div></div>
+        <div class="g-top"><div><div class="g-where">Entre Arraial e Trancoso</div><h3>Praia do Taípe</h3></div></div>
         <p class="g-o">Falésias altas e coloridas, areia larga e pouca gente. É uma das praias mais bonitas e vazias perto da balsa.</p>
-        <div class="g-why"><span>💞</span><span>É o "dia longe da muvuca" que vocês pediram, sem barco nenhum.</span></div>
+        <div class="g-why"><span>É o "dia longe da muvuca" que vocês pediram, sem barco nenhum.</span></div>
         <dl class="g-meta"><dt>Dica</dt><dd>Tem pouca estrutura: levem água e protetor. O sinal de celular pode falhar, então combinem a volta com o motorista ou anotem o número de um táxi.</dd><dt>Custo</dt><dd>Grátis</dd></dl>
         <div class="g-days">No roteiro: <a href="#d12">Sáb 12</a></div>
       </article>
       <article class="g-card c-gold" data-cat="trancoso">
-        <div class="g-top"><span class="g-em">🌅</span><div><div class="g-where">Trancoso · centro</div><h3>O Quadrado</h3></div></div>
+        <div class="g-top"><div><div class="g-where">Trancoso · centro</div><h3>O Quadrado</h3></div></div>
         <p class="g-o">Um gramado comprido cercado de casinhas coloridas antigas, com a Igreja de São João Batista no fim, de frente pro mar. À noite as casinhas viram restaurantes e lojas com luz baixinha.</p>
-        <div class="g-why"><span>💞</span><span>É o lugar mais romântico da viagem e o cenário do ensaio de fotos.</span></div>
+        <div class="g-why"><span>É o lugar mais romântico da viagem e o cenário do ensaio de fotos.</span></div>
         <dl class="g-meta"><dt>Dica</dt><dd>De segunda a quinta é mais tranquilo. No fim de semana de alta temporada lota. Os restaurantes são caros e é bom reservar.</dd><dt>Custo</dt><dd>Grátis pra passear; jantar caro</dd></dl>
         <div class="g-days">No roteiro: <a href="#d10">Qui 10</a></div>
       </article>
       <article class="g-card c-gold" data-cat="trancoso">
-        <div class="g-top"><span class="g-em">🌴</span><div><div class="g-where">Trancoso · abaixo do Quadrado</div><h3>Praias de Trancoso</h3></div></div>
+        <div class="g-top"><div><div class="g-where">Trancoso · abaixo do Quadrado</div><h3>Praias de Trancoso</h3></div></div>
         <p class="g-o"><b>Nativos</b> tem beach clubs e mais movimento. <b>Coqueiros</b> é tranquila e tem barracas. <b>Rio Verde</b> e <b>Rio da Barra</b> são as mais vazias e selvagens.</p>
-        <div class="g-why"><span>💞</span><span>Dá pra escolher entre um beach club e uma praia quase deserta no mesmo dia.</span></div>
+        <div class="g-why"><span>Dá pra escolher entre um beach club e uma praia quase deserta no mesmo dia.</span></div>
         <dl class="g-meta"><dt>Dica</dt><dd>Do Quadrado se desce a pé por uma ladeira até a praia. Pro Rio da Barra é melhor ir de carro ou Uber.</dd><dt>Custo</dt><dd>Grátis; consumação nas barracas</dd></dl>
         <div class="g-days">No roteiro: <a href="#d10">Qui 10</a></div>
       </article>
       <article class="g-card c-gold" data-cat="trancoso">
-        <div class="g-top"><span class="g-em">🕯️</span><div><div class="g-where">Trancoso · no Quadrado</div><h3>Uxuá Casa Hotel (jantar)</h3></div></div>
+        <div class="g-top"><div><div class="g-where">Trancoso · no Quadrado</div><h3>Uxuá Casa Hotel (jantar)</h3></div></div>
         <p class="g-o">Hotel-boutique com restaurante que monta mesas em quiosques no alto da falésia, com vista pras praias entre Arraial e Trancoso.</p>
-        <div class="g-why"><span>💞</span><span>É o candidato a "jantar especial" da primeira viagem juntos.</span></div>
+        <div class="g-why"><span>É o candidato a "jantar especial" da primeira viagem juntos.</span></div>
         <dl class="g-meta"><dt>Dica</dt><dd>Reservem antes. Se o preço assustar, um restaurante com mesa no gramado do Quadrado também é lindo.</dd><dt>Custo</dt><dd>Caro: R$ 700+ pro casal (estimativa)</dd></dl>
         <div class="g-days">No roteiro: <a href="#d10">Qui 10</a></div>
       </article>
       <article class="g-card c-sea" data-cat="mar">
-        <div class="g-top"><span class="g-em">🤿</span><div><div class="g-where">Parque marinho · saída de Porto Seguro</div><h3>Recife de Fora</h3></div></div>
+        <div class="g-top"><div><div class="g-where">Parque marinho · saída de Porto Seguro</div><h3>Recife de Fora</h3></div></div>
         <p class="g-o">É um parque marinho em mar aberto. Na maré baixa, os recifes formam piscinas naturais de água clara, cheias de peixes e corais. A escuna leva uns 45 minutos e o passeio todo dura umas 4h. O parque recebe no máximo 400 pessoas por dia.</p>
-        <div class="g-why"><span>💞</span><span>É o momento de água cristalina e snorkel da viagem.</span></div>
+        <div class="g-why"><span>É o momento de água cristalina e snorkel da viagem.</span></div>
         <dl class="g-meta"><dt>Dica</dt><dd>Só funciona na maré baixa, e a lua nova perto do dia 9 ajuda. Não pisem nos corais, usem protetor que não agrida o mar e levem algo à prova d'água pro celular.</dd><dt>Custo</dt><dd>R$ 110–286 por pessoa (varia por agência)</dd></dl>
         <div class="g-days">No roteiro: <a href="#d8">Ter 8</a></div>
       </article>
       <article class="g-card c-sea" data-cat="mar">
-        <div class="g-top"><span class="g-em">⛵</span><div><div class="g-where">Santa Cruz Cabrália · ~25 km ao norte</div><h3>Coroa Alta</h3></div></div>
+        <div class="g-top"><div><div class="g-where">Santa Cruz Cabrália · ~25 km ao norte</div><h3>Coroa Alta</h3></div></div>
         <p class="g-o">Banco de areia e recifes em frente a Santa Cruz Cabrália. Na maré baixa vira uma "ilha" de areia no meio do mar, com piscinas naturais.</p>
-        <div class="g-why"><span>💞</span><span>Mais um dia de mar calmo e natureza, com menos estrutura.</span></div>
+        <div class="g-why"><span>Mais um dia de mar calmo e natureza, com menos estrutura.</span></div>
         <dl class="g-meta"><dt>Dica</dt><dd>Também depende da maré. Confirmem se o transporte até Cabrália está incluso no passeio.</dd><dt>Custo</dt><dd>R$ 150–225 por pessoa (estimativa)</dd></dl>
         <div class="g-days">No roteiro: <a href="#d13">Dom 13</a></div>
       </article>
       <article class="g-card c-leaf" data-cat="cultura">
-        <div class="g-top"><span class="g-em">🪶</span><div><div class="g-where">~12 km do centro de Porto Seguro</div><h3>Reserva Pataxó da Jaqueira</h3></div></div>
+        <div class="g-top"><div><div class="g-where">~12 km do centro de Porto Seguro</div><h3>Reserva Pataxó da Jaqueira</h3></div></div>
         <p class="g-o">Aldeia do povo Pataxó fundada em 1998 por três irmãs, como forma de resistência cultural. A visita tem uma conversa sobre a história e os costumes, ritual com canto e dança de que os visitantes participam, peixe assado na folha e ervas medicinais.</p>
-        <div class="g-why"><span>💞</span><span>É a experiência local mais autêntica da região, cultural sem ser "hippie".</span></div>
+        <div class="g-why"><span>É a experiência local mais autêntica da região, cultural sem ser "hippie".</span></div>
         <dl class="g-meta"><dt>Dica</dt><dd>Comprem o artesanato direto deles, porque o dinheiro fica com a comunidade. Ouçam mais e fotografem menos, e perguntem antes de fotografar alguém.</dd><dt>Custo</dt><dd>R$ 125–225 por pessoa com transporte (estimativa)</dd></dl>
         <div class="g-days">No roteiro: <a href="#d11">Sex 11</a></div>
       </article>
       <article class="g-card c-coral" data-cat="comida">
-        <div class="g-top"><span class="g-em">🍣</span><div><div class="g-where">Arraial d&#x27;Ajuda · Beco das Cores</div><h3>Takeshi Sushi</h3></div></div>
+        <div class="g-top"><div><div class="g-where">Arraial d&#x27;Ajuda · Beco das Cores</div><h3>Takeshi Sushi</h3></div></div>
         <p class="g-o">Desde 2015 no Beco das Cores, é descrito como o japonês mais tradicional da vila: peixe fresco, sashimi e sushi "sem cream cheese".</p>
-        <div class="g-why"><span>💞</span><span>É o sushi que vocês pediram, num cenário bonito.</span></div>
+        <div class="g-why"><span>É o sushi que vocês pediram, num cenário bonito.</span></div>
         <dl class="g-meta"><dt>Dica</dt><dd>Fica cheio na alta temporada. Cheguem cedo ou perguntem se aceita reserva.</dd><dt>Custo</dt><dd>R$ 200–300 pro casal (estimativa)</dd></dl>
         <div class="g-days">No roteiro: <a href="#d9">Qua 9</a></div>
       </article>
       <article class="g-card c-coral" data-cat="comida">
-        <div class="g-top"><span class="g-em">🎶</span><div><div class="g-where">Arraial d&#x27;Ajuda · Rua do Mucugê</div><h3>Xaxá Grill</h3></div></div>
+        <div class="g-top"><div><div class="g-where">Arraial d&#x27;Ajuda · Rua do Mucugê</div><h3>Xaxá Grill</h3></div></div>
         <p class="g-o">Mesas ao ar livre e música ao vivo desde o começo da noite. Funciona como boteco (chopp, drinks, petiscos) ou restaurante (grelhados, moqueca, pizza).</p>
-        <div class="g-why"><span>💞</span><span>É o bar com música ao vivo e clima leve, sem ser balada.</span></div>
+        <div class="g-why"><span>É o bar com música ao vivo e clima leve, sem ser balada.</span></div>
         <dl class="g-meta"><dt>Dica</dt><dd>Bom pra um drink depois do jantar.</dd><dt>Custo</dt><dd>Médio</dd></dl>
         <div class="g-days">No roteiro: <a href="#d9">Qua 9</a></div>
       </article>
       <article class="g-card c-coral" data-cat="comida">
-        <div class="g-top"><span class="g-em">🦐</span><div><div class="g-where">Arraial d&#x27;Ajuda</div><h3>Paulo Pescador</h3></div></div>
+        <div class="g-top"><div><div class="g-where">Arraial d&#x27;Ajuda</div><h3>Paulo Pescador</h3></div></div>
         <p class="g-o">Restaurante de frutos do mar aberto desde 1983, quando Arraial ainda nem tinha calçamento. É um clássico da vila.</p>
-        <div class="g-why"><span>💞</span><span>Frutos do mar de verdade, num lugar com história.</span></div>
+        <div class="g-why"><span>Frutos do mar de verdade, num lugar com história.</span></div>
         <dl class="g-meta"><dt>Dica</dt><dd>Moqueca costuma servir bem duas pessoas. Perguntem o tamanho antes de pedir duas coisas.</dd><dt>Custo</dt><dd>R$ 150–250 pro casal (estimativa)</dd></dl>
         <div class="g-days">No roteiro: <a href="#d12">Sáb 12</a></div>
       </article>
       <article class="g-card c-coral" data-cat="comida">
-        <div class="g-top"><span class="g-em">🧆</span><div><div class="g-where">Em toda parte</div><h3>Acarajé e comida baiana</h3></div></div>
+        <div class="g-top"><div><div class="g-where">Em toda parte</div><h3>Acarajé e comida baiana</h3></div></div>
         <p class="g-o">O acarajé é um bolinho de feijão-fradinho frito no dendê e recheado com vatapá, camarão seco e salada. A moqueca baiana leva dendê e leite de coco. O bobó é um creme de mandioca com camarão.</p>
-        <div class="g-why"><span>💞</span><span>É a comida típica de verdade, e o acarajé é um jantar barato pras noites simples.</span></div>
+        <div class="g-why"><span>É a comida típica de verdade, e o acarajé é um jantar barato pras noites simples.</span></div>
         <dl class="g-meta"><dt>Dica</dt><dd>No acarajé, "quente" quer dizer com pimenta e "frio" quer dizer sem. O dendê é pesado pra quem não está acostumado: comecem devagar.</dd><dt>Custo</dt><dd>Acarajé: R$ 15–25 cada (estimativa)</dd></dl>
         <div class="g-days">No roteiro: <a href="#d7">Seg 7</a></div>
       </article>
   </div>
   <div class="card g-tips" id="gTips" hidden>
-    <h3><span class="ic" style="background:var(--gold-soft)">🧳</span>Dicas práticas</h3>
+    <h3>Dicas práticas</h3>
     <div class="g-tipgrid">
-        <div class="g-tip"><span class="e">🌅</span><div><b>O "pôr do sol" daqui</b><p>Na costa da Bahia o mar fica a leste: o sol <b>nasce</b> no mar e se põe atrás da terra. No fim da tarde o céu fica colorido, mas vocês não vão ver o sol caindo no mar.</p></div></div>
-        <div class="g-tip"><span class="e">🌊</span><div><b>Maré manda</b><p>Recife de Fora e Coroa Alta só funcionam na maré baixa. A agência confirma o horário na véspera, e ele pode mudar.</p></div></div>
-        <div class="g-tip"><span class="e">☀️</span><div><b>Sol forte</b><p>Usem protetor fator 50 e passem de novo depois do mar. Chapéu e óculos ajudam. Entre 11h e 15h o sol é mais forte.</p></div></div>
-        <div class="g-tip"><span class="e">🚕</span><div><b>Uber e sinal</b><p>Uber funciona bem em Porto Seguro e em Arraial. Nas praias afastadas o sinal falha: combinem a volta ou anotem o número do motorista.</p></div></div>
-        <div class="g-tip"><span class="e">💳</span><div><b>Pagamento</b><p>Pix e cartão são aceitos quase em todo lugar. Levem um pouco de dinheiro pra barraca, balsa e artesanato.</p></div></div>
-        <div class="g-tip"><span class="e">🦟</span><div><b>Mosquito</b><p>No fim da tarde e à noite aparecem mosquitos. Levem repelente.</p></div></div>
-        <div class="g-tip"><span class="e">🩺</span><div><b>Seguro</b><p>O Assist Card Plano BR 15 está incluso no pacote. Salvem o telefone e o número do voucher no celular antes de ir.</p></div></div>
-        <div class="g-tip"><span class="e">💧</span><div><b>Água</b><p>Bebam bastante e usem água mineral. Água de coco ajuda a hidratar.</p></div></div>
+        <div class="g-tip"><div><b>O "pôr do sol" daqui</b><p>Na costa da Bahia o mar fica a leste: o sol <b>nasce</b> no mar e se põe atrás da terra. No fim da tarde o céu fica colorido, mas vocês não vão ver o sol caindo no mar.</p></div></div>
+        <div class="g-tip"><div><b>Maré manda</b><p>Recife de Fora e Coroa Alta só funcionam na maré baixa. A agência confirma o horário na véspera, e ele pode mudar.</p></div></div>
+        <div class="g-tip"><div><b>Sol forte</b><p>Usem protetor fator 50 e passem de novo depois do mar. Chapéu e óculos ajudam. Entre 11h e 15h o sol é mais forte.</p></div></div>
+        <div class="g-tip"><div><b>Uber e sinal</b><p>Uber funciona bem em Porto Seguro e em Arraial. Nas praias afastadas o sinal falha: combinem a volta ou anotem o número do motorista.</p></div></div>
+        <div class="g-tip"><div><b>Pagamento</b><p>Pix e cartão são aceitos quase em todo lugar. Levem um pouco de dinheiro pra barraca, balsa e artesanato.</p></div></div>
+        <div class="g-tip"><div><b>Mosquito</b><p>No fim da tarde e à noite aparecem mosquitos. Levem repelente.</p></div></div>
+        <div class="g-tip"><div><b>Seguro</b><p>O Assist Card Plano BR 15 está incluso no pacote. Salvem o telefone e o número do voucher no celular antes de ir.</p></div></div>
+        <div class="g-tip"><div><b>Água</b><p>Bebam bastante e usem água mineral. Água de coco ajuda a hidratar.</p></div></div>
     </div>
   </div>
   <p class="small muted" style="font-size:13px;margin-top:14px">Preços são estimativas pro fim de 2026 e devem ser confirmados no local. Fontes no fim da página.</p>
@@ -573,7 +573,7 @@
     <h2>O roteiro</h2>
   </div>
 
-  <div class="callout info" style="margin:-8px 0 22px"><span class="e">🍽️</span><div><b>Ritmo de comida:</b> café da manhã reforçado no hotel, só lanche leve na praia (água de coco, fruta, petisco) e o dinheiro de comida vai para o <b>jantar</b>.</div></div>
+  <div class="callout info" style="margin:-8px 0 22px"><div><b>Ritmo de comida:</b> café da manhã reforçado no hotel, só lanche leve na praia (água de coco, fruta, petisco) e o dinheiro de comida vai para o <b>jantar</b>.</div></div>
   <p class="hint">Toque na bolinha de cada horário para marcar como feito. Em cada dia dá pra escolher as opções e escrever notas.</p>
 
   <!-- 7 -->
@@ -583,7 +583,7 @@
       <div class="t"><div class="where">Chegada · Porto Seguro</div>
         <h3>Primeiro mergulho, na praia em frente ao hotel</h3>
         <div class="sub">Dia curto. Vocês acordaram às 4h.</div>
-        <div class="tags"><span class="tag">🏖️ pé na areia</span><span class="tag">🥥 água de coco</span><span class="tag">🌅 pôr do sol</span></div></div>
+        <div class="tags"><span class="tag">pé na areia</span><span class="tag">água de coco</span><span class="tag">pôr do sol</span></div></div>
     </div>
     <ol class="tl">
       <li><span class="h">07:20–12:55</span><span class="tx"><b>Espera em Viracopos.</b> Almocem com calma no aeroporto e descansem. Se quiserem esticar as pernas, dá pra ir de Uber a um shopping de Campinas (uns 30 min) e voltar até as 11h30. Antes, confirmem no check-in em Prudente que a mala segue direto até Porto Seguro.</span></li>
@@ -601,7 +601,7 @@
       <div class="t"><div class="where">Mar aberto · Porto Seguro</div>
         <h3>Piscinas naturais do Recife de Fora</h3>
         <div class="sub">A única manhã cedo da viagem, e vale a pena.</div>
-        <div class="tags"><span class="tag">🤿 snorkel</span><span class="tag">🌊 mar</span><span class="tag">🛍️ artesanato</span></div></div>
+        <div class="tags"><span class="tag">snorkel</span><span class="tag">mar</span><span class="tag">artesanato</span></div></div>
     </div>
     <ol class="tl">
       <li class="hl"><span class="h">manhã</span><span class="tx"><b>Escuna até o Recife de Fora</b> (umas 4h, 45 min de barco). Snorkel em água cristalina. O passeio depende da maré e a lua nova perto do dia 9 ajuda. O parque tem limite de visitantes por dia: <b>reservem antes</b> e confirmem o horário na véspera.</span></li>
@@ -609,7 +609,7 @@
       <li><span class="h">tarde</span><span class="tx">Piscina do hotel, cochilo e série no quarto.</span></li>
       <li><span class="h">noite</span><span class="tx"><b>Jantar de frutos do mar</b> na Passarela do Álcool ou na Cidade Histórica. Depois, artesanato e um "capeta" (drink típico). Dá pra conhecer sem virar a noite.</span></li>
     </ol>
-    <div class="alt">🔁 <b>Se a maré não ajudar no dia 8:</b> troquem com o dia 9. A maré viva vale para os dois dias.</div>
+    <div class="alt"><b>Se a maré não ajudar no dia 8:</b> troquem com o dia 9. A maré viva vale para os dois dias.</div>
   </article>
 
   <!-- 9 -->
@@ -619,7 +619,7 @@
       <div class="t"><div class="where">Arraial d'Ajuda</div>
         <h3>Beach club, Beco das Cores e sushi</h3>
         <div class="sub">Acordar tarde. Dia "a cara de vocês".</div>
-        <div class="tags"><span class="tag">🏖️ beach club</span><span class="tag">📸 vila charmosa</span><span class="tag">🍣 sushi</span><span class="tag">🎶 MPB</span></div></div>
+        <div class="tags"><span class="tag">beach club</span><span class="tag">vila charmosa</span><span class="tag">sushi</span><span class="tag">MPB</span></div></div>
     </div>
     <ol class="tl">
       <li><span class="h">10:30</span><span class="tx">Café sem pressa, Uber até a balsa e travessia (uns 15 min). Do outro lado, Uber ou van até Arraial.</span></li>
@@ -635,9 +635,9 @@
     <div class="day-head">
       <div class="date"><span class="w">qui</span><span class="n">10</span><span class="m">dez</span></div>
       <div class="t"><div class="where">Trancoso</div>
-        <h3>Praia vazia, ensaio no Quadrado e jantar romântico 💛</h3>
+        <h3>Praia vazia, ensaio no Quadrado e jantar romântico</h3>
         <div class="sub">Quinta-feira: o Quadrado mais tranquilo e sem ostentação.</div>
-        <div class="tags"><span class="tag">🏝️ praia deserta</span><span class="tag">📷 ensaio</span><span class="tag">🕯️ jantar especial</span></div></div>
+        <div class="tags"><span class="tag">praia deserta</span><span class="tag">ensaio</span><span class="tag">jantar especial</span></div></div>
     </div>
     <ol class="tl">
       <li><span class="h">10:30</span><span class="tx">Balsa e Uber até Trancoso (uns 40 min do outro lado).</span></li>
@@ -656,7 +656,7 @@
       <div class="t"><div class="where">Cultura e descanso</div>
         <h3>Cultura Pataxó e bem-estar</h3>
         <div class="sub">Meio dia de passeio e meio dia de nada.</div>
-        <div class="tags"><span class="tag">🪶 cultura local</span><span class="tag">💆 massagem</span><span class="tag">🎧 eletrônica?</span></div></div>
+        <div class="tags"><span class="tag">cultura local</span><span class="tag">massagem</span><span class="tag">eletrônica?</span></div></div>
     </div>
     <ol class="tl">
       <li class="hl"><span class="h">manhã/tarde</span><span class="tx"><b>Reserva Pataxó da Jaqueira</b> (12 km, umas 3h com busca no hotel). Conversa sobre a cultura, ritual com canto e dança, peixe assado na folha e ervas medicinais. <b>Comprem o artesanato aqui</b>, porque o dinheiro vai direto pra comunidade. Escolham o horário mais tarde que a agência oferecer.</span></li>
@@ -672,7 +672,7 @@
       <div class="t"><div class="where">Arraial d'Ajuda · longe da muvuca</div>
         <h3>Falésias e praias desertas</h3>
         <div class="sub">O dia afastado, sem trocar de hotel.</div>
-        <div class="tags"><span class="tag">🏝️ praia deserta</span><span class="tag">🦐 frutos do mar</span><span class="tag">🌅 pôr do sol</span></div></div>
+        <div class="tags"><span class="tag">praia deserta</span><span class="tag">frutos do mar</span><span class="tag">pôr do sol</span></div></div>
     </div>
     <ol class="tl c-coral">
       <li class="hl"><span class="h">10:30</span><span class="tx">Balsa e Uber até a <b>Praia do Taípe</b>: falésias coloridas e pouca gente. Caminhem pela areia até onde der vontade.</span></li>
@@ -689,7 +689,7 @@
       <div class="t"><div class="where">Última noite · Porto Seguro</div>
         <h3>Coroa Alta ou preguiça, e despedida</h3>
         <div class="sub">Escolham pelo cansaço e pela grana.</div>
-        <div class="tags"><span class="tag">⛵ escuna</span><span class="tag">🛍️ lembranças</span><span class="tag">🥂 despedida</span></div></div>
+        <div class="tags"><span class="tag">escuna</span><span class="tag">lembranças</span><span class="tag">despedida</span></div></div>
     </div>
     <ol class="tl c-sea">
       <li><span class="h">manhã</span><span class="tx"><b>Opção 1:</b> escuna até a <b>Coroa Alta</b> (banco de areia em Santa Cruz Cabrália). <b>Opção 2:</b> manhã de preguiça na piscina.</span></li>
@@ -709,11 +709,11 @@
     <ol class="tl">
       <li><span class="h">08:30</span><span class="tx">Último café da manhã do hotel, sem pressa.</span></li>
       <li><span class="h">10:30</span><span class="tx">Check-out e Uber ou traslado até o aeroporto (é perto do centro).</span></li>
-      <li class="hl"><span class="h">13:00</span><span class="tx">Decolagem. ✈️</span></li>
+      <li class="hl"><span class="h">13:00</span><span class="tx">Decolagem.</span></li>
     </ol>
   </article>
 
-  <div class="callout info reveal"><span class="e">🔁</span><div><b>Trocas fáceis:</b> a ordem dos dias 9, 10 e 11 pode ser mexida conforme o clima. Só mantenham Trancoso num <b>dia de semana</b> e o Recife de Fora no <b>dia 8 ou 9</b>, por causa da maré.</div></div>
+  <div class="callout info reveal"><div><b>Trocas fáceis:</b> a ordem dos dias 9, 10 e 11 pode ser mexida conforme o clima. Só mantenham Trancoso num <b>dia de semana</b> e o Recife de Fora no <b>dia 8 ou 9</b>, por causa da maré.</div></div>
 </section>
 
 <!-- ORÇAMENTO -->
@@ -725,13 +725,13 @@
   </div>
   <div class="card reveal">
     <div class="budget-row two head"><span>Item</span><span class="n">Estimativa (R$)</span></div>
-    <div class="budget-row two"><span>🤿 Recife de Fora</span><span class="n">300–550</span></div>
-    <div class="budget-row two"><span>🪶 Reserva Pataxó da Jaqueira</span><span class="n">250–450</span></div>
-    <div class="budget-row two"><span>⛵ Coroa Alta <small style="color:var(--muted)">(opcional)</small></span><span class="n">0–450</span></div>
-    <div class="budget-row two"><span>🚕 Uber e balsa</span><span class="n">400</span></div>
-    <div class="budget-row two"><span>🥥 Lanches na praia <small style="color:var(--muted)">(café já incluso)</small></span><span class="n">250</span></div>
-    <div class="budget-row two"><span>🍽️ Jantares <small style="color:var(--muted)">(5 noites, R$ 150–250 cada)</small></span><span class="n">750–1.250</span></div>
-    <div class="budget-row two"><span>🍣 Jantar no Takeshi</span><span class="n">200–300</span></div>
+    <div class="budget-row two"><span>Recife de Fora</span><span class="n">300–550</span></div>
+    <div class="budget-row two"><span>Reserva Pataxó da Jaqueira</span><span class="n">250–450</span></div>
+    <div class="budget-row two"><span>Coroa Alta <small style="color:var(--muted)">(opcional)</small></span><span class="n">0–450</span></div>
+    <div class="budget-row two"><span>Uber e balsa</span><span class="n">400</span></div>
+    <div class="budget-row two"><span>Lanches na praia <small style="color:var(--muted)">(café já incluso)</small></span><span class="n">250</span></div>
+    <div class="budget-row two"><span>Jantares <small style="color:var(--muted)">(5 noites, R$ 150–250 cada)</small></span><span class="n">750–1.250</span></div>
+    <div class="budget-row two"><span>Jantar no Takeshi</span><span class="n">200–300</span></div>
     <div class="budget-row two total"><span>Total essencial (R$)</span><span class="n">2.150–3.650</span></div>
 
     <div class="meter">
@@ -742,12 +742,12 @@
 
     <div class="eyebrow" style="margin-top:24px">Extras que vocês marcaram</div>
     <div class="extras">
-      <div class="extra"><div class="e">🕯️</div><b>Jantar romântico</b><span>Quadrado R$ 350–500 · Uxuá R$ 700+</span></div>
-      <div class="extra"><div class="e">📷</div><b>Ensaio do casal (1h)</b><span>R$ 400–900</span></div>
-      <div class="extra"><div class="e">💆</div><b>Massagem para o casal</b><span>R$ 350–600</span></div>
-      <div class="extra"><div class="e">🛍️</div><b>Artesanato</b><span>à vontade</span></div>
+      <div class="extra"><b>Jantar romântico</b><span>Quadrado R$ 350–500 · Uxuá R$ 700+</span></div>
+      <div class="extra"><b>Ensaio do casal (1h)</b><span>R$ 400–900</span></div>
+      <div class="extra"><b>Massagem para o casal</b><span>R$ 350–600</span></div>
+      <div class="extra"><b>Artesanato</b><span>à vontade</span></div>
     </div>
-    <div class="callout warn"><span class="e">💡</span><div>Como o dinheiro de comida vai quase todo para o jantar, <b>alternem</b>: uma noite caprichada, outra simples (acarajé, petisco, crepe). Assim a viagem cabe nos <b>R$ 3.000</b>. Com jantar no Uxuá e ensaio, contem com uns R$ 4.000. Pra economizar, cortem a Coroa Alta e troquem o Uxuá pelo Quadrado.</div></div>
+    <div class="callout warn"><div>Como o dinheiro de comida vai quase todo para o jantar, <b>alternem</b>: uma noite caprichada, outra simples (acarajé, petisco, crepe). Assim a viagem cabe nos <b>R$ 3.000</b>. Com jantar no Uxuá e ensaio, contem com uns R$ 4.000. Pra economizar, cortem a Coroa Alta e troquem o Uxuá pelo Quadrado.</div></div>
   </div>
 </section>
 
@@ -755,7 +755,7 @@
 <section id="match">
   <div class="sec-head reveal">
     <div class="eyebrow">Pra decidir juntos</div>
-    <h2>Match do casal 💞</h2>
+    <h2>Match do casal</h2>
     <p>Escrevam o nome de cada um. Depois, cada um toca no próprio coração nas experiências que mais quer. O que os dois marcarem vira <b>match</b> e é prioridade. Fica salvo automaticamente.</p>
   </div>
   <div class="card reveal">
@@ -818,12 +818,12 @@
       <div><span class="x">✕</span><span>O Quadrado de Trancoso em sábado de alta temporada: cheio e com mesas de turma.</span></div>
       <div><span class="x">✕</span><span>City tour de ônibus lotado: quase tudo dá pra fazer sozinhos, de Uber e balsa.</span></div>
     </div>
-    <div class="callout info"><span class="e">🏳️‍🌈</span><div>Não achei bares LGBT-friendly com recomendação recente e confiável. <b>Arraial</b> costuma ter o público mais diverso. Lá perto da data, olhem as avaliações recentes no Google e no Instagram.</div></div>
+    <div class="callout info"><div>Não achei bares LGBT-friendly com recomendação recente e confiável. <b>Arraial</b> costuma ter o público mais diverso. Lá perto da data, olhem as avaliações recentes no Google e no Instagram.</div></div>
   </div>
 </section>
 
 <footer>
-  <div class="sign">Boa viagem, vocês dois. 🌅</div>
+  <div class="sign">Boa viagem, vocês dois.</div>
   <div class="src">
     <a href="https://guia.melhoresdestinos.com.br/parque-marinho-de-recife-de-fora-52-799-l.html">Melhores Destinos · Recife de Fora</a>
     <a href="https://guia.melhoresdestinos.com.br/passeios-porto-seguro-52-284-p.html">Melhores Destinos · passeios</a>
@@ -861,6 +861,7 @@ function setIn(o,p,v){
 }
 function persist(){ try{ localStorage.setItem(LS,JSON.stringify(S)); localStorage.setItem(LS+'_pend',JSON.stringify(pending)); }catch(e){} }
 function set(path,v){ if(v===false||v==='') v=null; setIn(S,path.split('/'),v); persist(); renderAll(); remotePut(path,v); }
+function ini(w){ var n=getIn(S,['names',w]); return n ? n.trim().charAt(0).toUpperCase() : (w==='a'?'1':'2'); }
 function nm(w){ return getIn(S,['names',w]) || (w==='a'?'Pessoa 1':'Pessoa 2'); }
 function brl(v){ return (v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}); }
 
@@ -891,8 +892,8 @@ function remotePut(path,v){
   var val = (v===undefined?null:v);
   status('Salvando…','busy');
   fetch(url(path),{method:'PUT',body:JSON.stringify(val)})
-    .then(function(r){ if(!r.ok) throw new Error(r.status); delete pending[path]; persist(); status('☁️ Sincronizado','ok'); })
-    .catch(function(){ pending[path]=val; persist(); status('⚠️ Sem conexão · salvo aqui','warn'); });
+    .then(function(r){ if(!r.ok) throw new Error(r.status); delete pending[path]; persist(); status('Sincronizado','ok'); })
+    .catch(function(){ pending[path]=val; persist(); status('Sem conexão · salvo aqui','warn'); });
 }
 function flush(){ Object.keys(pending).forEach(function(p){ remotePut(p,pending[p]); }); }
 function applyRemote(path,data){
@@ -906,15 +907,15 @@ function applyRemote(path,data){
   persist(); renderAll();
 }
 function connect(){
-  if(!DB_URL){ status('📱 Salvo só neste aparelho','local'); return; }
-  if(!window.EventSource){ status('⚠️ Navegador sem sincronização','warn'); return; }
+  if(!DB_URL){ status('Salvo só neste aparelho','local'); return; }
+  if(!window.EventSource){ status('Navegador sem sincronização','warn'); return; }
   status('Conectando…','busy');
   var es = new EventSource(url(''));
-  es.addEventListener('put',function(e){ var d=JSON.parse(e.data); applyRemote(d.path,d.data); status('☁️ Sincronizado','ok'); });
+  es.addEventListener('put',function(e){ var d=JSON.parse(e.data); applyRemote(d.path,d.data); status('Sincronizado','ok'); });
   es.addEventListener('patch',function(e){ var d=JSON.parse(e.data); Object.keys(d.data||{}).forEach(function(k){ applyRemote((d.path==='/'?'':d.path)+'/'+k,d.data[k]); }); });
   es.addEventListener('open',flush);
-  es.addEventListener('error',function(){ status('⚠️ Reconectando…','warn'); });
-  es.addEventListener('cancel',function(){ status('⚠️ Banco recusou o acesso','warn'); });
+  es.addEventListener('error',function(){ status('Reconectando…','warn'); });
+  es.addEventListener('cancel',function(){ status('Banco recusou o acesso','warn'); });
   window.addEventListener('online',flush);
 }
 
@@ -981,20 +982,20 @@ function renderDays(){
 
 /* ===================== MATCH ===================== */
 var matchItems = [
-  ['🤿','Piscinas naturais do Recife de Fora'],['🏖️','Beach club em Pitinga'],['🎨','Beco das Cores e Mucugê'],
-  ['🍣','Sushi no Takeshi'],['🌅','Pôr do sol no Quadrado'],['🕯️','Jantar no Uxuá (falésia)'],
-  ['📷','Ensaio de fotos do casal'],['🪶','Reserva Pataxó da Jaqueira'],['💆','Massagem para o casal'],
-  ['🦐','Jantar no Paulo Pescador'],['🏝️','Falésias do Taípe'],['🎧','Festa eletrônica ou luau'],
-  ['🎶','Bar com MPB no Mucugê'],['⛵','Coroa Alta'],['🏛️','Cidade Histórica'],['🍹','Passarela do Álcool']
+  ['','Piscinas naturais do Recife de Fora'],['','Beach club em Pitinga'],['','Beco das Cores e Mucugê'],
+  ['','Sushi no Takeshi'],['','Pôr do sol no Quadrado'],['','Jantar no Uxuá (falésia)'],
+  ['','Ensaio de fotos do casal'],['','Reserva Pataxó da Jaqueira'],['','Massagem para o casal'],
+  ['','Jantar no Paulo Pescador'],['','Falésias do Taípe'],['','Festa eletrônica ou luau'],
+  ['','Bar com MPB no Mucugê'],['','Coroa Alta'],['','Cidade Histórica'],['','Passarela do Álcool']
 ];
 var mg=document.getElementById('mgrid');
 matchItems.forEach(function(it,i){
   var c=document.createElement('div'); c.className='mcard';
   var em=document.createElement('span'); em.className='em'; em.textContent=it[0];
   var n=document.createElement('span'); n.className='nm'; n.textContent=it[1];
-  c.appendChild(em); c.appendChild(n);
+  c.appendChild(n);
   ['a','b'].forEach(function(w){
-    var b=document.createElement('button'); b.type='button'; b.className='hbtn '+w; b.textContent='♥'; b.dataset.w=w;
+    var b=document.createElement('button'); b.type='button'; b.className='hbtn '+w; b.dataset.w=w;
     b.onclick=function(){ set('match/'+i+w, getIn(S,['match',i+w])?null:true); };
     c.appendChild(b);
   });
@@ -1010,7 +1011,7 @@ function renderMatch(){
     var a=!!getIn(S,['match',i+'a']), b=!!getIn(S,['match',i+'b']);
     var ba=c.querySelector('.hbtn.a'), bb=c.querySelector('.hbtn.b');
     ba.classList.toggle('on',a); bb.classList.toggle('on',b);
-    ba.title=nm('a'); bb.title=nm('b');
+    ba.title=nm('a'); bb.title=nm('b'); ba.textContent=ini('a'); bb.textContent=ini('b');
     ba.setAttribute('aria-label',nm('a')+': '+matchItems[i][1]); bb.setAttribute('aria-label',nm('b')+': '+matchItems[i][1]);
     c.classList.toggle('both',a&&b); if(a&&b) cnt++;
   });
@@ -1078,7 +1079,7 @@ function renderGastos(){
   bar.firstElementChild.style.width=Math.min(pct,100)+'%'; bar.classList.toggle('over',pct>100);
   document.getElementById('gpct').textContent=Math.round(pct)+'% do orçamento';
   var ac=document.getElementById('gacerto'), diff=(pa-pb)/2;
-  if(Math.abs(diff)>=0.01){ ac.hidden=false; ac.textContent='⚖️ Pra ficar meio a meio: '+(diff>0?nm('b'):nm('a'))+' passa '+brl(Math.abs(diff))+' para '+(diff>0?nm('a'):nm('b'))+'.'; }
+  if(Math.abs(diff)>=0.01){ ac.hidden=false; ac.textContent='Pra ficar meio a meio: '+(diff>0?nm('b'):nm('a'))+' passa '+brl(Math.abs(diff))+' para '+(diff>0?nm('a'):nm('b'))+'.'; }
   else ac.hidden=true;
   var list=document.getElementById('glist'); list.innerHTML='';
   if(!ids.length){ var e=document.createElement('div'); e.className='gempty'; e.textContent='Nenhum gasto anotado ainda.'; list.appendChild(e); return; }
@@ -1128,7 +1129,7 @@ connect();
   else if(d===1) el.textContent='É amanhã!';
   else if(d===0) el.textContent='É hoje! Boa viagem';
   else if(now<=end) el.textContent='Dia '+(1-d)+' de 8, aproveitem';
-  else el.textContent='Foi incrível ♥';
+  else el.textContent='Foi incrível';
 })();
 
 /* ===================== NAV ATIVO ===================== */
